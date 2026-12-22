@@ -189,13 +189,13 @@ function App() {
   // 초보자용 빠른 필터 칩
   const quickChips = [
     { id: 'ALL', label: '전체 보기', query: '' },
-    { id: 'URGENT', label: '🚨 교수님 지침 있는 검사', query: '__URGENT__' },
+    { id: 'URGENT', label: '🚨 교수님·최신지침 전체', query: '__URGENT__' },
+    { id: 'CIED', label: '🫀 심박동기·ILR X-ray 감별', part: 'chest', query: '심장 삽입기기' },
+    { id: 'OBLCOR', label: '🦴 C-Spine Obl Cor·DTI', part: 'c-spine', query: 'Obl' },
+    { id: 'MSKDYN', label: '⚡ MSK Dynamic (Mass)', part: 'knee', query: 'MSK Dynamic' },
     { id: 'JEON', label: '전치만 교수님 3D (0.8mm)', part: 'brain', query: '전치만' },
-    { id: 'MASS', label: '고성혜 교수님 Extremity Mass', part: 'knee', query: 'Extremity' },
     { id: 'SHOULDER', label: 'Shoulder 손바닥 위로', part: 'knee', query: 'Shoulder' },
-    { id: 'MRCP', label: 'MRCP 에러 해결', part: 'abdomen', query: 'MRCP' },
-    { id: 'ANKLE', label: 'Ankle 아킬레스 플랜', part: 'knee', query: 'Ankle' },
-    { id: 'HEART', label: '심장 MRI 파라메타표', part: 'chest', query: '심장' }
+    { id: 'HEART', label: '심장 MRI 파라메타표', part: 'chest', query: '심장 MRI' }
   ];
 
   const handleQuickChipClick = (chip) => {
@@ -455,8 +455,8 @@ function App() {
               className="util-icon-btn"
               onClick={() =>
                 handleCopyText(
-                  'https://hallym-mri-dashboard.vercel.app/',
-                  '로그인 없이 바로 열리는 공개 주소가 복사되었습니다!'
+                  'https://200rcs-stack.github.io/hallym-mri-dashboard/',
+                  '병원·외부 어디서나 열리는 공개 주소가 복사되었습니다!'
                 )
               }
               title="다른 컴퓨터 공유용 무로그인 주소 복사"
@@ -632,11 +632,12 @@ function App() {
             {/* 한 줄 요약 필독 공지 바 */}
             <div className="clean-notice-strip">
               <div className="clean-notice-left">
-                <span className="clean-notice-pill">필독 핵심지침</span>
+                <span className="clean-notice-pill">2026.12 최신지침</span>
                 <span>
-                  피부·성형·혈종 사지 처방은 <strong>Extremity Mass(+마커)</strong> · Shoulder는{' '}
-                  <strong>손바닥 위로(AX→SAG→COR)</strong> · 전치만 교수님 Brain 3D는{' '}
-                  <strong>0.8mm 스캔 후 1mm Recon</strong>
+                  <strong>C-Spine Obl Cor</strong>(3D처방·RT먼저·COR→OBL→AX) ·{' '}
+                  <strong>MSK Dynamic</strong>(Soft/Bone Mass, PS Skin제외) ·{' '}
+                  <strong>심박동기·ILR X-ray 감별</strong> ·{' '}
+                  <strong>Abdomen 원외</strong>(OBGY·MO·URO·MN)
                 </span>
               </div>
               <button
@@ -647,7 +648,7 @@ function App() {
                   setActiveMainTab('clinical');
                 }}
               >
-                전체 지침 14건 보기 →
+                전체 지침 {noticesList.length}건 보기 →
               </button>
             </div>
 
@@ -2123,7 +2124,7 @@ function App() {
                     <div style={{ marginTop: '0.85rem' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.45rem' }}>
                         <span style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--text-dark)' }}>
-                          📷 콘솔 플랜 참고 사진
+                          📷 콘솔 · X-ray 참고 사진 (클릭 시 확대)
                         </span>
                         <button
                           type="button"
@@ -2133,19 +2134,42 @@ function App() {
                           🔍 크게 보기
                         </button>
                       </div>
-                      <img
-                        src={viewingProtocol.refImage}
-                        alt={viewingProtocol.name}
+                      <div
                         style={{
-                          width: '100%',
-                          maxHeight: '220px',
-                          objectFit: 'contain',
-                          borderRadius: '8px',
-                          background: '#0f172a',
-                          cursor: 'pointer'
+                          display: 'grid',
+                          gridTemplateColumns: viewingProtocol.refImage2 ? 'repeat(2, minmax(0, 1fr))' : '1fr',
+                          gap: '0.6rem'
                         }}
-                        onClick={() => setPreviewImageModal({ title: viewingProtocol.name, src: viewingProtocol.refImage })}
-                      />
+                      >
+                        <img
+                          src={viewingProtocol.refImage}
+                          alt={viewingProtocol.name}
+                          style={{
+                            width: '100%',
+                            maxHeight: '220px',
+                            objectFit: 'contain',
+                            borderRadius: '8px',
+                            background: '#0f172a',
+                            cursor: 'pointer'
+                          }}
+                          onClick={() => setPreviewImageModal({ title: viewingProtocol.name, src: viewingProtocol.refImage })}
+                        />
+                        {viewingProtocol.refImage2 && (
+                          <img
+                            src={viewingProtocol.refImage2}
+                            alt={`${viewingProtocol.name} 참고 2`}
+                            style={{
+                              width: '100%',
+                              maxHeight: '220px',
+                              objectFit: 'contain',
+                              borderRadius: '8px',
+                              background: '#0f172a',
+                              cursor: 'pointer'
+                            }}
+                            onClick={() => setPreviewImageModal({ title: `${viewingProtocol.name} (참고 2)`, src: viewingProtocol.refImage2 })}
+                          />
+                        )}
+                      </div>
                     </div>
                   )}
                 </div>

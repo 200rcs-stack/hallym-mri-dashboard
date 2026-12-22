@@ -7,6 +7,71 @@
 
 export const clinicalNoticesData = [
   {
+    id: 'notice-15',
+    category: 'professor',
+    categoryLabel: '2026.12 최신지침',
+    priority: 'urgent',
+    title: '[Spine 통합 개정] C-Spine Obl Cor 리콘·PACS 순서(RT 먼저) / DTI C1~C7 / 소아 CE COR 생략',
+    target: '채수인·김도완 선생님 공지 (2026.12)',
+    summary: 'C-Spine Obl Cor는 3D 처방 변경 후 3D SAG로 리콘하며, PACS는 오른쪽(RT) 먼저 [COR → OBL COR → AX] 순서로 Verify합니다.',
+    details: [
+      'C-Spine Obl Cor 소견 시: 반드시 "3D 포함 처방"으로 변경 후 3D SAG 영상으로 양측 Oblique Coronal MPR 리콘',
+      'PACS Verify 방향 & 순서: 방향을 맞추고 오른쪽(RT)이 먼저 나오게 Verify — 순서는 [COR → OBL COR → AX]',
+      'C-Spine DTI AX: Slice 개수 증가 반영 → 기존 C3~C7에서 반드시 "C1~C7" 전체 포함 스캔',
+      '소아 Spine CE (김도완): 소아 척추 조영 검사 시 "CE COR"은 생략 가능'
+    ],
+    tags: ['C-Spine', 'Obl Cor', 'RT먼저', 'COR-OBL-AX', 'DTI C1-C7', '소아 CE COR'],
+    refImage: './refs/cspine_obl_cor_recon.jpg'
+  },
+  {
+    id: 'notice-16',
+    category: 'order',
+    categoryLabel: '2026.12 최신지침',
+    priority: 'urgent',
+    title: 'Extremity Soft Tissue Mass · Bone Mass → MSK Dynamic 추가 (PS Skin Mass 제외)',
+    target: '장찬순 선생님 공지 (1, 2, 3번 검사실 전체 세팅)',
+    summary: '연부조직·골 종양(Mass) 검사 시 Hospital → MSK Dynamic 폴더에서 FOV별(360/200/150) Dynamic을 추가 스캔합니다.',
+    details: [
+      '적용 대상: Extremity Soft Tissue Mass, Bone Mass 처방 환자',
+      '콘솔 위치: ExamCards → Hospital → MSK Dynamic (360 / 200 / 150 Dynamic 7-1min) — 1, 2, 3번방 모두 저장 완료',
+      '예외 사항: PS(성형외과)에서 처방 나는 Skin Mass는 Dynamic 검사 생략 가능',
+      '전문지식: DCE-MRI 조영증강 곡선(TIC)으로 양성/악성 감별 및 조직검사 표적 부위 결정에 필수'
+    ],
+    tags: ['MSK Dynamic', 'Soft Tissue Mass', 'Bone Mass', 'PS Skin Mass 제외'],
+    refImage: './refs/msk_dynamic_examcard.jpg'
+  },
+  {
+    id: 'notice-17',
+    category: 'order',
+    categoryLabel: '2026.12 처방지침',
+    priority: 'high',
+    title: 'Abdomen MRI 원외 처방 대상과: OBGY · MO · URO · MN',
+    target: '이기현·채수인 선생님 공지',
+    summary: '산부인과(OBGY), 종양내과(MO), 비뇨의학과(URO), 신장내과(MN) Abdomen 검사는 원외 처방으로 진행합니다.',
+    details: [
+      '원외 처방 대상 4개 과: OBGY(산부인과), MO(종양내과), URO(비뇨의학과), MN(신장내과)',
+      'Abdomen 처방 접수 시 진료과 확인 후 원외 처방으로 누락 없이 진행'
+    ],
+    tags: ['Abdomen', '원외처방', 'OBGY', 'MO', 'URO', 'MN']
+  },
+  {
+    id: 'notice-18',
+    category: 'equipment',
+    categoryLabel: 'MRI 안전 · X-ray 감별',
+    priority: 'urgent',
+    title: '심장 삽입기기(CIED: 일반 박동기 · Micra · AVEIR DR · ILR) MRI 검사 전 X-ray 감별 가이드',
+    target: 'MRI실 필수 안전 수칙 (심장/흉부 프로토콜 상세표 수록)',
+    summary: '검사 전 X-ray(PA+Lateral)로 ILR(흉벽 피하) vs Micra(우심실 내부) vs AVEIR DR(2개 캡슐) vs 일반 박동기(전극선 2개)를 정확히 감별합니다.',
+    details: [
+      '일반형 Dual Chamber: 좌측 쇄골 하부 본체 + 전극선 2개(RA J자형 / RV 심첨부) — 단절·방치된 전극선(Abandoned lead) 금기',
+      '무전극선 Micra / AVEIR DR: 쇄골 본체·전극선 없이 우심실 단독(Micra) 또는 우심방+우심실 2개 캡슐(AVEIR DR)',
+      '심장 기록계(ILR): 좌측 전흉부 피하의 길쭉한 막대형(전극선 없음). PA에서 심장 위 겹쳐 보여도 실제는 흉벽 피하 위치(Lateral 확인), 사전 데이터 백업 권장',
+      '공통 안전: MR Conditional(1.5T/3.0T) 확인 + 심장내과 MRI Mode 전환·원복 + Normal Mode(SAR ≤ 2.0 W/kg)'
+    ],
+    tags: ['심박동기', 'Micra', 'AVEIR DR', 'ILR', 'X-ray감별', 'MRI안전'],
+    refImage: './refs/ilr_vs_micra_xray.jpg'
+  },
+  {
     id: 'notice-1',
     category: 'professor',
     categoryLabel: '교수님 특별지침',
