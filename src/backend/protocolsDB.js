@@ -567,27 +567,29 @@ export const initialProtocolsDB = {
     },
     {
       id: 'spine-dti',
-      name: 'MRI (DTI) - SPINE (경추 확산텐서 · C1~C7 & MT)',
-      tag: '특수·최신개정',
+      name: 'MRI (DTI) - SPINE (경추 확산텐서 · C0~C7 / C1~C7 & MT)',
+      tag: '특수·교수지침',
       time: '15~20 Min',
       coilPosition: 'Head/Neck + Spine Coil · 경추 움직임·삼킴 최소화 안내',
       contrastInfo: 'Non-CE (확산텐서 · MT 비조영 특수 검사)',
       sequences: [
         'AAH SCOUT (BRAIN 처럼)',
         'SAG = BRAIN 같이 (SPACE SAG)',
-        'DTI AX: C1 BODY ~ C7 BODY 전체 포함 (2026.12 Slice 개수 증가 반영 — 하위 프로토콜 따라가기)',
+        'DTI AX: 기본 C1 ~ C7 BODY 전체 포함 / ★ 척추센터(SC) 장석인 교수님 처방 시 반드시 "C0 ~ C7"까지 AX 포함!',
         'brain ep2d → full cover',
         'with MT / without MT (Magnetization Transfer)'
       ],
       easyGuide: [
-        '기존 C3~C7에서 2026.12 개정으로 AX Slice 개수가 증가되어 반드시 C1~C7 전체 경추 레벨이 포함되도록 플랜합니다.',
+        '★ [척추센터(SC) 장석인 교수님 필수 지침] C-Spine DTI 검사 시 AX 범위를 반드시 "C0 ~ C7"까지 모두 포함해서 스캔합니다!',
+        '기본 C-Spine DTI 개정(2026.12): 기존 C3~C7에서 AX Slice 개수가 증가되어 기본 C1~C7, 장석인 교수님 처방 시 C0~C7 전체 경추 레벨이 포함되도록 플랜합니다.',
         '[전문지식 — 경추 DTI & MT] 척수 압박(경추척수증) 환자에서 일반 T2 신호변화가 나타나기 전 미세 백질 손상(FA 감소, ADC/MD 증가) 및 탈수초(MT Ratio 변화)를 조기 정량 평가합니다.'
       ],
       pacsRule: [
-        '[PACS 넘길 때] Scout → Space SAG → with MT → without MT → DTI AX (C1~C7)'
+        '[PACS 넘길 때] Scout → Space SAG → with MT → without MT → DTI AX (기본 C1~C7 / SC 장석인 교수님 C0~C7)'
       ],
       updates2026: [
-        '🆕 [2026.12.04 개정 — 채수인] C-Spine DTI AX 영상 Slice 개수를 증가시켰습니다. 반드시 C1~C7까지 모두 포함해서 검사해주세요!'
+        '🚨 [척추센터(SC) 장석인 교수님] C-Spine DTI 검사 시 AX 범위를 반드시 "C0 ~ C7"까지 모두 포함해서 검사해주세요!',
+        '🆕 [2026.12.04 개정 — 채수인] C-Spine DTI AX 영상 Slice 개수를 증가시켰습니다. 기본 C1~C7 (장석인 교수님 C0~C7)까지 모두 포함해서 검사해주세요!'
       ],
       references: [
         {
@@ -597,7 +599,7 @@ export const initialProtocolsDB = {
           url: 'https://pubmed.ncbi.nlm.nih.gov/?term=cervical+spondylotic+myelopathy+DTI+magnetization+transfer'
         }
       ],
-      notes: '2026.12 개정 C1~C7 전체 포함, AAH Scout / Space SAG / with MT / without MT 전송'
+      notes: 'SC 장석인 교수님 C0~C7 AX 필수 포함 · 기본 C1~C7 확장 · Scout/Space SAG/MT 전송'
     },
     {
       id: 'neck-ce-ps',

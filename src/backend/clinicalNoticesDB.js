@@ -11,16 +11,17 @@ export const clinicalNoticesData = [
     category: 'professor',
     categoryLabel: '2026.12 최신지침',
     priority: 'urgent',
-    title: '[Spine 통합 개정] C-Spine Obl Cor 리콘·PACS 순서(RT 먼저) / DTI C1~C7 / 소아 CE COR 생략',
-    target: '채수인·김도완 선생님 공지 (2026.12)',
-    summary: 'C-Spine Obl Cor는 3D 처방 변경 후 3D SAG로 리콘하며, PACS는 오른쪽(RT) 먼저 [COR → OBL COR → AX] 순서로 Verify합니다.',
+    title: '[Spine 통합 개정] C-Spine Obl Cor 리콘·PACS 순서(RT 먼저) / DTI C1~C7 (SC 장석인 교수님 C0~C7) / 소아 CE COR 생략',
+    target: '척추센터(SC) 장석인 교수님 · 채수인·김도완 선생님 공지 (2026.12)',
+    summary: 'C-Spine Obl Cor는 3D 처방 변경 후 RT 먼저 [COR → OBL COR → AX]로 Verify하며, C-Spine DTI AX는 기본 C1~C7(척추센터 장석인 교수님 C0~C7)까지 포함합니다.',
     details: [
       'C-Spine Obl Cor 소견 시: 반드시 "3D 포함 처방"으로 변경 후 3D SAG 영상으로 양측 Oblique Coronal MPR 리콘',
       'PACS Verify 방향 & 순서: 방향을 맞추고 오른쪽(RT)이 먼저 나오게 Verify — 순서는 [COR → OBL COR → AX]',
-      'C-Spine DTI AX: Slice 개수 증가 반영 → 기존 C3~C7에서 반드시 "C1~C7" 전체 포함 스캔',
+      'C-Spine DTI AX (기본): Slice 개수 증가 반영 → 기존 C3~C7에서 반드시 "C1~C7" 전체 포함 스캔',
+      '★ C-Spine DTI AX (척추센터 SC 장석인 교수님): 반드시 "C0 ~ C7"까지 AX 모두 포함해서 검사!',
       '소아 Spine CE (김도완): 소아 척추 조영 검사 시 "CE COR"은 생략 가능'
     ],
-    tags: ['C-Spine', 'Obl Cor', 'RT먼저', 'COR-OBL-AX', 'DTI C1-C7', '소아 CE COR'],
+    tags: ['C-Spine', 'Obl Cor', 'RT먼저', 'COR-OBL-AX', 'DTI C0-C7', '장석인교수님', '소아 CE COR'],
     refImage: './refs/cspine_obl_cor_recon.jpg'
   },
   {
