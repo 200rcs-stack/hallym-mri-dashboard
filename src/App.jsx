@@ -770,7 +770,7 @@ function App() {
                                   필수지침 {proto.updates2026.length}건
                                 </span>
                               )}
-                              {proto.refImage && <span className="proto-badge photo">📷 콘솔사진</span>}
+                              {(proto.refImage || proto.refImages?.length > 0) && <span className="proto-badge photo">📷 영상·도해</span>}
                             </div>
                             <span className="proto-open-link">상세보기 →</span>
                           </div>
@@ -2119,57 +2119,6 @@ function App() {
                       </div>
                     ))}
                   </div>
-
-                  {(viewingProtocol.refImages?.length > 0 || viewingProtocol.refImage) && (() => {
-                    const gallery = viewingProtocol.refImages?.length > 0
-                      ? viewingProtocol.refImages
-                      : [{ src: viewingProtocol.refImage, caption: `${viewingProtocol.name} 콘솔 참고 사진` }];
-                    return (
-                      <div style={{ marginTop: '0.9rem' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                          <span style={{ fontSize: '0.84rem', fontWeight: 800, color: 'var(--text-dark)' }}>
-                            📷 영상 · X-ray · 콘솔 도해 ({gallery.length}장 · 클릭 시 확대)
-                          </span>
-                        </div>
-                        <div
-                          style={{
-                            display: 'grid',
-                            gridTemplateColumns: gallery.length > 1 ? 'repeat(auto-fit, minmax(180px, 1fr))' : '1fr',
-                            gap: '0.65rem'
-                          }}
-                        >
-                          {gallery.map((item, idx) => (
-                            <div
-                              key={idx}
-                              onClick={() => setPreviewImageModal({ title: item.caption || viewingProtocol.name, src: item.src })}
-                              style={{
-                                background: '#ffffff',
-                                border: '1px solid var(--border-color)',
-                                borderRadius: '10px',
-                                overflow: 'hidden',
-                                cursor: 'pointer'
-                              }}
-                            >
-                              <img
-                                src={item.src}
-                                alt={item.caption || viewingProtocol.name}
-                                style={{
-                                  width: '100%',
-                                  height: gallery.length > 1 ? '160px' : '220px',
-                                  objectFit: 'contain',
-                                  background: '#0f172a',
-                                  display: 'block'
-                                }}
-                              />
-                              <div style={{ padding: '0.45rem 0.6rem', fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-body)', lineHeight: 1.35 }}>
-                                🔍 {item.caption}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  })()}
                 </div>
 
                 <div className="detail-sheet-box">
@@ -2190,6 +2139,82 @@ function App() {
                 </div>
               </div>
             </div>
+
+            {/* 전체 폭 영상 · X-ray · 콘솔 도해 갤러리 (짤림 없이 원본 비율 그대로 선명하게 표시) */}
+            {(viewingProtocol.refImages?.length > 0 || viewingProtocol.refImage) && (() => {
+              const gallery = viewingProtocol.refImages?.length > 0
+                ? viewingProtocol.refImages
+                : [{ src: viewingProtocol.refImage, caption: `${viewingProtocol.name} 콘솔 참고 사진` }];
+              return (
+                <div
+                  style={{
+                    marginTop: '1.2rem',
+                    background: '#f8fafc',
+                    border: '1px solid var(--border-color)',
+                    borderRadius: '12px',
+                    padding: '1rem 1.15rem'
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.4rem' }}>
+                    <span style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--text-dark)' }}>
+                      📷 영상 · X-ray · 콘솔 도해 ({gallery.length}장 · 클릭 시 전체화면 확대)
+                    </span>
+                    <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--hallym-teal-dark)' }}>
+                      원본 비율 그대로 표시 (잘림 없음)
+                    </span>
+                  </div>
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: gallery.length > 1 ? 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))' : '1fr',
+                      gap: '0.85rem',
+                      alignItems: 'start'
+                    }}
+                  >
+                    {gallery.map((item, idx) => (
+                      <div
+                        key={idx}
+                        onClick={() => setPreviewImageModal({ title: item.caption || viewingProtocol.name, src: item.src })}
+                        style={{
+                          background: '#ffffff',
+                          border: '1px solid var(--border-color)',
+                          borderRadius: '11px',
+                          overflow: 'hidden',
+                          cursor: 'pointer',
+                          boxShadow: '0 2px 8px rgba(15, 23, 42, 0.05)'
+                        }}
+                      >
+                        <div
+                          style={{
+                            background: '#0f172a',
+                            padding: '0.5rem',
+                            display: 'flex',
+                            justifyContent: 'center',
+                            alignItems: 'center'
+                          }}
+                        >
+                          <img
+                            src={item.src}
+                            alt={item.caption || viewingProtocol.name}
+                            style={{
+                              width: '100%',
+                              height: 'auto',
+                              maxHeight: gallery.length > 1 ? '360px' : '420px',
+                              objectFit: 'contain',
+                              display: 'block',
+                              borderRadius: '6px'
+                            }}
+                          />
+                        </div>
+                        <div style={{ padding: '0.6rem 0.8rem', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-dark)', lineHeight: 1.4 }}>
+                          🔍 {item.caption}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* 상세 파라메타 표 (있는 경우 하단 전체 폭으로 표시 - 배열 형태 및 headers/rows 형태 모두 지원) */}
             {viewingProtocol.tableData && (

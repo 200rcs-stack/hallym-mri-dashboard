@@ -215,10 +215,19 @@ export const initialProtocolsDB = {
       easyGuide: [
         '★ Dynamic 대원칙: 모든 Dynamic 촬영은 Slice 개수를 건드리지 말고 무조건 Thickness(두께)로만 범위를 조정한다!',
         'Over Suppression 방지: Oversampling 적용 (Phase → 15, AP → 0)',
-        '소아 안전 원칙: 소아는 조영제 주입 전 T2 Full Axial을 반드시 먼저 찍는다.'
+        '소아 안전 원칙: 소아는 조영제 주입 전 T2 Full Axial을 반드시 먼저 찍는다.',
+        '[전문서적 팁 — MRI in Practice] 뇌하수체 미세선종(Microadenoma)은 정상 뇌하수체보다 조영증강이 지연되므로, 조영제 주입 직후 15~30초 간격의 고속 Dynamic T1 Coronal이 진단의 핵심입니다.'
       ],
       pacsRule: [
         '기본 시퀀스 및 Dynamic 시리즈 전송'
+      ],
+      references: [
+        {
+          title: 'Dynamic Contrast-Enhanced MRI of the Pituitary Gland (Sella Protocol)',
+          journal: 'AJNR / ACR Pituitary Imaging Reference',
+          summary: '뇌하수체 미세선종 검출을 위한 Thin-slice(2~3mm) Dynamic Coronal T1 촬영 및 조영 지연 대조 원리',
+          url: 'https://pubmed.ncbi.nlm.nih.gov/?term=dynamic+contrast+enhanced+MRI+pituitary+microadenoma'
+        }
       ],
       updates2026: [],
       notes: 'AC-PC 라인 정렬, 센터 Sella, Dynamic은 무조건 두께(Thickness)로 조정'
@@ -238,7 +247,8 @@ export const initialProtocolsDB = {
       ],
       easyGuide: [
         'HI501A8R = MRI(IAC segment) + 3D T1(Axial) / HI501A9R = MRI(Temporal/IAC + CE) + 3D T1(Axial) — 신규 코드 2종 모두 3D T1 AX 누락 주의!',
-        'Vista View 소견 시 필립스 장비는 3D T2 Vista, Skyra 장비는 T2 SPC 3D AX를 추가합니다.'
+        'Vista View 소견 시 필립스 장비는 3D T2 Vista, Skyra 장비는 T2 SPC 3D AX를 추가합니다.',
+        '[전문서적 팁] 3D 고해상도 Heavily T2(CISS/FIESTA/VISTA/SPACE)는 밝은 뇌척수액(CSF) 배경에서 제7·8번 뇌신경(안면·전정와우신경)과 미세 혈관 루프(AICA)를 0.5~0.6mm 등방성으로 선명하게 분리합니다.'
       ],
       pacsRule: [
         '표준 Temporal/IAC 시퀀스 + 신규 처방(HI501A8R / HI501A9R) 시 3D T1 AX 포함 전송'
@@ -264,7 +274,8 @@ export const initialProtocolsDB = {
       ],
       easyGuide: [
         'Orbit 환자 안내: "눈알 움직이지 말고, 눈 감고 깜박이지 마세요" 사전 안내 필수! (안구 움직임은 Motion Artifact의 주원인)',
-        'COR 커버리지: 양측 안구(Orbit)를 여유롭게 포함하여 뒤쪽 Sella(안장)까지 충분히 커버합니다.'
+        'COR 커버리지: 양측 안구(Orbit)를 여유롭게 포함하여 뒤쪽 Sella(안장)까지 충분히 커버합니다.',
+        '[전문서적 팁] 안와(Orbit)와 부비동(PNS)은 공기-뼈-지방 경계가 인접해 일반 Fat-Sat 실패가 잦으므로, Dixon 또는 STIR/DFS 지방억제로 시신경(Optic nerve) 조영증강을 선명하게 확보합니다.'
       ],
       pacsRule: [
         'Orbit / PNS 부위별 표준 Non-CE + CE(FS/SPIR) 3-Plane 전송'
@@ -286,7 +297,8 @@ export const initialProtocolsDB = {
       ],
       easyGuide: [
         '환자 안내: 검사 중 "침 삼키지 마세요" 안내 필수! (침 삼킴 시 하악과두 움직임 발생)',
-        '스캔 순서 주의: Sagittal은 반드시 오른쪽(RT)부터 시작하며, 좌우 라인 번호를 꼼꼼히 확인합니다.'
+        '스캔 순서 주의: Sagittal은 반드시 오른쪽(RT)부터 시작하며, 좌우 라인 번호를 꼼꼼히 확인합니다.',
+        '[전문서적 팁] 폐구(Closed)에서 관절원판(Disc) 전방 전위 여부를 확인하고, 개구(Open)에서 원판이 정상 위치로 정복되는지(Reduction vs Non-reduction) 비교 평가합니다.'
       ],
       pacsRule: [
         'Closed Mouth (Sag RT/LT + Cor) → Open Mouth (Sag RT/LT) 순서로 Verify'
@@ -339,13 +351,21 @@ export const initialProtocolsDB = {
       ],
       easyGuide: [
         'Vessel Wall 처방이 나오면 콘솔에서 반드시 "Brain Tumor Research (KES)" 프로토콜로 진입해 검사합니다.',
-        '[전문지식 — Vessel Wall MRI] 일반 MRA가 혈관 내강(Lumen)만 보는 반면, 고해상도 3D Black-Blood 기법은 혈류 신호를 억제해 혈관벽 자체의 비후·조영증강을 직접 시각화하여 동맥경화, 혈관염, 혈관박리를 정밀 감별합니다.'
+        '[전문지식 — Vessel Wall MRI] 일반 MRA가 혈관 내강(Lumen)만 보는 반면, 고해상도 3D Black-Blood 기법은 혈류 신호를 억제해 혈관벽 자체의 비후·조영증강을 직접 시각화하여 동맥경화(편심성), 혈관염(동심성), 혈관박리(Intimal flap/Intramural hematoma)를 정밀 감별합니다.'
       ],
       pacsRule: [
         '3D TOF MRA + Vessel Wall Pre/Post-CE 고해상도 원본 및 MPR 전송'
       ],
       updates2026: [
         '🆕 [2026.10 Vessel Wall 처방] Vessel wall 처방이 나면 콘솔의 "Brain Tumor Research (KES)" 프로토콜로 검사해주세요.'
+      ],
+      references: [
+        {
+          title: 'Intracranial Vessel Wall MRI: Principles and Expert Consensus Recommendations of the ASNR',
+          journal: 'Mandell DM et al. · AJNR (2017) · PMID: 27469212',
+          summary: '뇌혈관벽 고해상도 3D Black-Blood MRI의 촬영 원칙과 동맥경화·혈관염·박리 감별 국제 합의 가이드라인',
+          url: 'https://pubmed.ncbi.nlm.nih.gov/27469212/'
+        }
       ],
       refImage: './refs/vessel_wall_protocol.jpg',
       notes: 'Vessel Wall 처방 → Brain Tumor Research (KES) 프로토콜 사용'
@@ -364,11 +384,19 @@ export const initialProtocolsDB = {
       ],
       easyGuide: [
         'TLE (뇌전증): Slice plane을 Hippocampus(해마)의 long axis에 수직이 되게 세팅! Voxel에서 Cor에서 Sag로 바뀌지 않게 주의.',
-        'Nigrosome View: 정상은 Swallow-tail(제비꼬리) 모양 관찰 가능 (파킨슨병 초기 진단 핵심 표지자).',
+        'Nigrosome View: 정상은 Swallow-tail(제비꼬리) 모양 관찰 가능 (파킨슨병 초기 진단 핵심 표지자 — 흑질 내 철분 침착으로 소실).',
         'Angio 처방 구분: (Brain 3D Angio)=MRA만 / (Brain + 3D Angio)=BRAIN+MRA / (Brain MRA + NECK MRA)=TOF만(3D X)'
       ],
       pacsRule: [
         '질환별 특화 Oblique / Nigrosome / HFS 시퀀스 전송'
+      ],
+      references: [
+        {
+          title: 'ILAE Recommendations for the Use of Structural MRI in the Care of Patients with Epilepsy (HARNESS-MRI)',
+          journal: 'Bernasconi A et al. · Epilepsia (2019) · PMID: 31135966',
+          summary: '뇌전증(TLE) 해마 경화증 검출을 위한 해마 장축 수직 고해상도 Oblique Coronal T2/FLAIR 표준 권고',
+          url: 'https://pubmed.ncbi.nlm.nih.gov/31135966/'
+        }
       ],
       updates2026: [],
       notes: '뇌전증(해마 수직 Obl Cor), 파킨슨(Swallow-tail), 안면경련(HFS)'
@@ -376,29 +404,29 @@ export const initialProtocolsDB = {
   ],
 
   // ==========================================================================
-  // 2. SPINE / NECK (척추 · 경부)
+  // 2. SPINE / NECK (척추 · 경부 — 부위·목적별 6개 완전 분리)
   // ==========================================================================
   'c-spine': [
     {
       id: 'c-spine-protocol',
       name: 'C-Spine MRI (+ 3D · Oblique Coronal · CE)',
-      tag: '경추 전용·최신개정',
+      tag: '경추 단독·최신개정',
       time: '20~25 Min',
-      coilPosition: 'Head/Neck + Spine Coil · Head First Supine · 삼킴 최소화 안내',
+      coilPosition: 'Head/Neck + Spine Coil · Head First Supine · 삼킴/기침 최소화 안내',
       contrastInfo: 'CE 처방 시 HAND Inject 2~3분 후 스캔 (W만 전송 · 소아 CE COR 생략)',
       sequences: [
         'T-L T2 Scout (레벨 확인용 — "T2 Scout W" 1장에만 T1 또는 첫 이미지 마킹!)',
         'C-T2 DIXON SAG / C-T1 SAG',
         'C-T2 AX / C-T2 mFFE AX (또는 T2* MERGE) / C-T1 AX',
         '[C-Spine Obl Cor 소견 시] 꼭 3D 포함 처방으로 변경 → 3D SAG 영상으로 양측 Oblique Coronal MPR 리콘',
-        '[C0 포함 소견 시] AX 3개 복사(T2 mFFE AX, AX T2, AX T1) 후 C0·C-SPINE 지오네임 분리 표기',
-        '[CE 처방 시] Contrast (HAND Inject 2~3분 후 스캔 — W만 전송 / ※ 소아 Spine CE 시 CE COR 생략)',
-        '[Metal 부위] 경추 고정술(Metal) 부위만 T2 AX 추가 검사 (O-MAR 프로토콜 저장됨)'
+        '[C0 포함 소견 시] 필립스: AX 3개 복사(T2 mFFE AX, AX T2, AX T1) 후 C0·C-SPINE 지오네임 분리 표기 / 지멘스: C-SPINE 프로토콜 안에 C1~C0 3개 추가',
+        '[CE 처방 시] Contrast (HAND Inject 2~3분 후 스캔 — W만 전송 / ※ 소아 Spine CE 시 CE COR 생략)'
       ],
       easyGuide: [
         'C-Spine Oblique Coronal (신경공 평가 전문팁): 경추 신경공(Neural Foramen)은 정중면에서 약 45° 앞바깥쪽을 향하므로, 3D SAG(VISTA/SPACE) 등방성 영상에서 양측 신경공 장축에 수직으로 사위 관상면(Obl Cor) MPR을 생성해야 신경근 압박을 정확히 평가할 수 있습니다.',
-        'C0 포함 소견 시: 필립스는 AX 3개 복사 후 C0 따로 C-SPINE 따로 지오네임 표기, 지멘스는 C-SPINE 프로토콜 안에 C1~C0 3개 추가.',
-        'T-L T2 Scout 마킹 규칙 (고성혜 교수님): T1이 보이면 T1에 마킹, 키가 커서 T1 이후 스캔 시 첫 번째 이미지에 마킹 ("T2 Scout W" 하나에만!).'
+        'C0 포함 소견 시: 필립스는 AX 3개 복사 후 C0 따로 C-SPINE 따로 지오네임 표기, 지멘스는 C-SPINE 프로토콜 안에 C1~C0 3개 추가합니다.',
+        'T-L T2 Scout 마킹 규칙 (고성혜 교수님): T1이 보이면 T1에 마킹, 키가 커서 T1 이후 스캔 시 첫 번째 이미지에 마킹 ("T2 Scout W" 하나에만!).',
+        '[전문서적 팁 — MRI in Practice] 경추 전방 식도·기관지 삼킴 운동 및 경동맥 박동 인공물을 줄이기 위해 전방 Saturation Band(Pre-sat)를 경추 앞쪽에 정확히 배치하고, T2* mFFE(GRE)는 디스크-골극(Osteophyte)과 척수 내 회백질(H-shape) 감별에 핵심 역할을 합니다.'
       ],
       pacsRule: [
         '[C-Spine Obl Cor PACS 규칙 (2026.12)] PACS에서 방향을 맞추고 반드시 "오른쪽(RT)이 먼저" 나오도록 Verify! 전송 순서: [COR → OBL COR (RT 먼저) → AX]',
@@ -407,8 +435,7 @@ export const initialProtocolsDB = {
       updates2026: [
         '🆕 [2026.12 C-Spine Obl Cor 통합 지침] 소견에 C-spine obl cor 요청 시 ① 꼭 3D 처방으로 변경 ② 3D SAG 영상으로 리콘 ③ PACS 방향 맞추고 오른쪽(RT)이 먼저 나오게 Verify ④ 순서: [COR → OBL COR → AX]',
         '🆕 [소아 Spine CE 지침 — 김도완] 소아 Spine CE 검사 시 "CE COR"은 생략해도 됩니다.',
-        '🚨 [고성혜 교수님 — C-Spine T-L T2 Scout 마킹] "T2 Scout W" 1장에만 T1(또는 첫 이미지) 마킹!',
-        '🚨 [Metal 부위 추가] 경추 Metal 부위만 T2 AX 추가 검사 (O-MAR 프로토콜 저장 완료).'
+        '🚨 [고성혜 교수님 — C-Spine T-L T2 Scout 마킹] "T2 Scout W" 1장에만 T1(또는 첫 이미지) 마킹!'
       ],
       refImage: './refs/cspine_obl_cor_plan.jpg',
       refImages: [
@@ -423,103 +450,133 @@ export const initialProtocolsDB = {
           url: 'https://pubmed.ncbi.nlm.nih.gov/?term=oblique+coronal+cervical+neural+foramen+3D+MRI'
         }
       ],
-      notes: '경추 전용 · Obl Cor(3D 처방+RT먼저+COR-OBL-AX), T-L Scout W 마킹, C0 분리, 소아 CE COR 생략'
+      notes: '경추 단독 · Obl Cor(3D 처방+RT먼저+COR-OBL-AX), T-L Scout W 마킹, C0 분리, 소아 CE COR 생략'
     },
     {
       id: 't-spine-protocol',
-      name: 'T-Spine MRI (+ CE · Metal O-MAR / SEMAC)',
-      tag: '흉추 전용',
+      name: 'T-Spine MRI (+ CE · C6 절반 ~ L1)',
+      tag: '흉추 단독',
       time: '20~25 Min',
-      coilPosition: 'Spine Coil · 스캔 범위: C6 절반 ~ L1까지 반드시 포함',
+      coilPosition: 'Spine Coil · 스캔 범위: 반드시 위쪽 C6 절반 ~ 아래쪽 L1까지 포함',
       contrastInfo: 'CE 처방 시 HAND Inject 2~3분 후 스캔 (W만 전송 · 소아 CE COR 생략)',
       sequences: [
-        'Whole Spine Scout (C2부터 레벨 카운팅 가능하도록 확인)',
-        'T-T2 DIXON SAG (범위: C6 절반부터 ~ L1까지 포함)',
+        'Whole Spine Scout (C2 치아돌기부터 정확한 레벨 카운팅 확인)',
+        'T-T2 DIXON SAG (범위: C6 절반부터 ~ L1까지 전체 포함)',
         'T-T1 SAG',
-        'T-T2 AX / T-T1 AX (병변·압박 레벨 위주)',
-        '[CE 처방 시] Contrast (HAND Inject 2~3분 후 스캔 — W만 전송 / ※ 소아 Spine CE 시 CE COR 생략)',
-        '[Metal 부위] 흉추 금속 고정술 부위만 T2 AX 추가 검사 (필립스 O-MAR / 지멘스 SEMAC)'
+        'T-T2 AX / T-T1 AX (병변·압박골절·척수 압박 레벨 위주)',
+        '[CE 처방 시] Contrast (HAND Inject 2~3분 후 스캔 — W만 전송 / ※ 소아 Spine CE 시 CE COR 생략)'
       ],
       easyGuide: [
         'T-Spine 필수 커버리지: 반드시 위쪽 C6 절반부터 아래쪽 L1까지 포함하여 흉추 전체(T1~T12) 레벨 카운팅 오류가 없도록 합니다.',
-        '금속(Metal) 프로토콜: 필립스 O-MAR는 SAG T1 빼고 O-MAR 2개 추가 + AX 메탈 위주 / 지멘스 SEMAC은 SEMAC SAG, STIR SEMAC SAG 추가.'
+        'DIXON 4종(W/F/In/Out) 확인: PACS 전송 전 W(Water)와 F(Fat)가 뒤바뀌지 않았는지(Fat-Water Swap) 항상 확인하세요.',
+        '[전문서적 팁 — MRI in Practice / MRIQuestions] 흉추(T-Spine)는 심장·대동맥 박동과 흉부 호흡 인공물, 그리고 흉수 주변 CSF Flow Void(뇌척수액 유동 인공물)가 가장 심한 부위입니다. 전방(Anterior) Saturation Band를 심장·대동맥 바로 앞쪽에 두껍게 배치하고, Phase 방향을 Head-Foot(또는 필요 시 Flow Compensation 적용)로 설정하면 흉수 압박·척수병증 영상 화질이 크게 향상됩니다.'
       ],
       pacsRule: [
-        'Scout(레벨 확인) → T2 DIXON SAG 4개(Opp/In/Fat/Water) → T1 SAG → T2 AX → T1 AX → (CE 시 W만 전송)'
+        'Scout(C2 기준 레벨 확인) → T2 DIXON SAG 4개(Opp/In/Fat/Water) → T1 SAG → T2 AX → T1 AX → (CE 시 W만 전송)'
       ],
       updates2026: [
         '🆕 [소아 Spine CE 지침 — 김도완] 소아 Spine CE 검사 시 "CE COR"은 생략해도 됩니다.',
-        '🚨 [Metal 부위 추가] T-Spine 검사 시 Metal 부위만 T2 AX 추가 검사 (O-MAR 프로토콜 저장 완료).'
+        '📌 금속 고정술(Metal)이 있는 흉추 환자는 [Whole Spine & Metal (O-MAR · SEMAC)] 프로토콜의 메탈 시퀀스를 추가하세요!'
       ],
-      notes: '흉추 전용 · 범위 C6 절반~L1 포함, 금속 O-MAR/SEMAC, 소아 CE COR 생략'
+      references: [
+        {
+          title: 'ACR–ASNR–SCBT-MR–SSR Practice Parameter for the Performance of MRI of the Adult Spine',
+          journal: 'American College of Radiology (ACR) · Clinical Spine MRI Guideline',
+          summary: '흉추 레벨 카운팅을 위한 경추-흉추 연속 로컬라이저 필수성, 전방 Saturation Band를 통한 심장/호흡 인공물 억제 및 DIXON 지방억제 표준 권고',
+          url: 'https://mriquestions.com/flow-compensation.html'
+        }
+      ],
+      notes: '흉추 단독 · 범위 C6 절반~L1 포함, CSF/심장 박동 Sat Band, Contrast W만, 소아 CE COR 생략'
     },
     {
       id: 'l-spine-protocol',
-      name: 'L-Spine & Whole C-T-L Spine (+ 3D · CE · Metal)',
-      tag: '요추·전척추 표준',
-      time: '25~35 Min',
+      name: 'L-Spine MRI (+ 3D · CE · DIXON 4종)',
+      tag: '요추 단독·표준',
+      time: '20~25 Min',
       coilPosition: 'Spine Coil · Feet First (허리 아래) · 범위 T10 중간 ~ S1 포함',
       contrastInfo: 'HAND Inject 2~3분 후 스캔 (W만 전송 · 소아 CE COR 생략)',
       sequences: [
-        'Scout (C-T-L): ① C-T-L Scout ② C-T-L Scout ③ C-T-L Scout → MobiView (Composing)',
-        'L-T2 SPACE COR (처방이 3D일 때만 검사 → Femur head 포함 필수 & SAG MPR 작업)',
-        'L-T2 DIXON SAG (부족하면 장수 늘려 T10 중간 ~ S1 포함되게)',
-        'L-T1 SAG / L-T2 AX / L-T1 AX (TR값 1000 안 넘기게! 줄이려면 Base resolution 다운)',
-        '[Whole Spine 시] C-T T2 DIXON SAG → Composing',
+        'Scout (C-T-L 레벨 확인용)',
+        'L-T2 SPACE COR (처방이 3D일 때만 검사 → 양측 Femur head 포함 필수 & SAG MPR 작업!)',
+        'L-T2 DIXON SAG (부족하면 장수 늘려 T10 중간 ~ S1까지 모두 포함되게)',
+        'L-T1 SAG',
+        'L-T2 AX / L-T1 AX (TR값 1000 안 넘기게! 넘으면 Base resolution 다운)',
         '[CE 처방 시] CONTRAST (HAND inject 2~3분 후 스캔 — W만 전송 / ※ 소아 Spine CE 시 CE COR 생략)',
-        '[Metal 부위] 요추 금속 고정술 부위만 T2 AX 추가 검사 (O-MAR / SEMAC)'
+        '[Diffusion 처방 시] DWI (ADC, b0 / b500 / b800)'
       ],
       easyGuide: [
         'L-Spine 3D (T2 SPACE COR): 반드시 양측 Femur head(대퇴골두)가 포함되게 스캔하고 SAG MPR 작업을 함께 진행합니다.',
-        'L-T1 AX TR 제한: TR값이 1000을 넘기지 않도록 유지 (넘으면 Base resolution을 낮춰 조정).',
-        '필립스 신호 죽어서 나올 때: SHIM → PB volume으로 변경 / 지멘스 T2 SCOUT: Overlap 60 이상, 세츄레이션 밴드 2개.',
-        '수동 Composing 방법: Application → Patient → Save as all (매뉴얼 → Normalize).'
+        'L-T1 AX TR 제한: TR값이 1000을 넘기지 않도록 유지! (TR이 1000을 초과하면 Base resolution을 낮춰 조정합니다.)',
+        '[구글 문서 DIXON 4종 원리] ① W(Water only): 지방 억제(T2 FS 역할), 염증·부종·종양 밝게 ② F(Fat only): 골수 지방 강조(T1 유사) ③ In(In-phase): 수분+지방 합산(깨끗) ④ Out(Opposed-phase): 수분-지방 상쇄 → 양성 압박골절(지방 잔존·신호감소) vs 악성 전이(지방 소실·신호유지) 감별에 핵심! ※ PACS에서 W, F 순서가 바뀌었는지(Swap) 항상 확인!',
+        '[전문서적 팁 — MRIQuestions] 요추 AX 플랜은 추간판(Disc) 장축에 정확히 평행하게 각도를 맞추되, 다발성 디스크 탈출이나 척추측만증이 심한 경우 레벨별 Stack을 분리하거나 3D 등방성(SPACE/VISTA)으로 커버하면 부분용적효과(Partial Volume)를 줄일 수 있습니다.'
       ],
       pacsRule: [
-        '[L-Spine PACS 전송] T2 SPACE COR(3D) + MPR SAG → T2 DIXON SAG 4개(Opp/In/Fat/Water) → T1 SAG → T2 AX → T1 AX → C-T T2 DIXON SAG Composing 4개 → (Diffusion 있으면 ADC, b0/500/800) ※ W, F 바뀌는지 항상 확인!',
-        '[C-T-L Contrast 전송] 조영(CONTRAST) 영상은 W(Water)만 넘긴다.'
+        '[L-Spine PACS 전송] T2 SPACE COR(3D) + MPR SAG → T2 DIXON SAG 4개(W, F, In, Out — W/F 스왑 확인!) → T1 SAG → T2 AX → T1 AX → (Diffusion 있으면 ADC, b0/500/800) → (CE 시 W만 전송)'
       ],
       updates2026: [
         '🆕 [소아 Spine CE 지침 — 김도완] 소아 Spine CE 검사 시 "CE COR"은 생략해도 됩니다.',
-        '🚨 [Metal 부위 추가] L-Spine 검사 시 Metal 부위만 T2 AX 추가 검사 (O-MAR 프로토콜 저장 완료).'
+        '📌 전척추 Composing이나 금속 고정술(Metal) 환자는 [Whole Spine & Metal (O-MAR · SEMAC)] 프로토콜을 함께 확인하세요!'
       ],
-      notes: '요추·전척추 전용 · 3D Femur head 포함, T10~S1 범위, TR≤1000, O-MAR/SEMAC, Composing'
+      references: [
+        {
+          title: 'Chemical Shift (Dixon) Imaging in Spine MRI: Differentiating Benign vs Malignant Vertebral Compression Fractures',
+          journal: 'Radiographics / MRIQuestions · Dixon Technique Clinical Reference',
+          summary: 'Dixon 4종 영상(Water, Fat, In-phase, Opposed-phase)을 단일 스캔으로 획득해 균일한 지방억제와 골수 병변(양성 골절 vs 악성 전이)을 정밀 감별하는 원리',
+          url: 'https://mriquestions.com/dixon-method.html'
+        }
+      ],
+      notes: '요추 단독 · 3D Femur head 포함, T10~S1 범위, TR≤1000, DIXON 4종 원리, DWI 전송'
     },
     {
-      id: 'neck-ce-ps',
-      name: 'Neck + CE & 성형외과(PS) Neck Non-CE 프로토콜',
-      tag: '경부·과별지침',
-      time: '20 Min',
-      coilPosition: 'Head/Neck Coil · Head First Supine',
-      contrastInfo: 'Gado Hand Inject → eTHRIVE 3D 재구성 필수',
+      id: 'whole-spine-metal',
+      name: 'Whole Spine (C-T-L Composing) & 금속 인공물 (O-MAR · SEMAC)',
+      tag: '전척추·금속전용',
+      time: '30~40 Min',
+      coilPosition: 'Whole Spine Multi-Coil · C-T-L 3단 Composing · 금속 고정술 환자 전용',
+      contrastInfo: '전척추 CE 시 W만 전송 · Metal 부위는 전용 O-MAR / SEMAC 시퀀스 적용',
       sequences: [
-        '[Neck + CE] MASS 위주로 검사 (소견, 전영상 참고)',
-        'CE는 eTHRIVE만 해주고 3D 만들어준다 (조영제는 HAND INJECT)',
-        '[PS(성형외과) 처방 NECK NON-CE] Neck 쪽만 T2 DIXON AX + T1 AX 추가 검사!'
+        '[Whole Spine Scout] ① C-T-L Scout ② C-T-L Scout ③ C-T-L Scout → MobiView (Composing)',
+        '[지멘스 T2 Scout 설정] Overlap 60 이상 확보 + Saturation Band 2개 배치',
+        '[필립스 신호 저하 해결] SHIM → PB volume으로 변경 & TR 1000 넘기지 않게 유지',
+        'C-T-L T2 DIXON SAG (부위별 획득 후 전체 Composing 4종: Opp / In / Fat / Water)',
+        '[필립스 Metal (O-MAR)] 기본 SAG T1 제외 → O-MAR 2개 추가 + AX 메탈 부위 위주 T2W 추가 (O-MAR 저장됨)',
+        '[지멘스 Metal (SEMAC)] SEMAC SAG + STIR SEMAC SAG 추가 + Metal 부위 T2 AX 추가'
       ],
       easyGuide: [
-        'Mass 의심 시 적용하며, CE는 손 주사기(Hand inject)로 주입 후 eTHRIVE만 촬영하여 3D 재구성을 필수 생성한다.',
-        '환자 체위 안내: 허리 위 검사 → Head First / 허리 아래 검사 → Feet First'
+        '수동 Composing 방법 (지멘스): Application → Patient → Save as all (메뉴얼 → Normalize 적용하여 이음새 밝기 균일화).',
+        '필립스 신호 저하 대처: C-T-L 스캔 시 특정 구간 신호가 죽어서 나오면 즉시 SHIM을 "PB volume"으로 변경하고 TR을 1000 이하로 유지합니다.',
+        '금속 고정술(Pedicle Screw/Cage) 부위 추가 지침: C/T/L 어느 부위든 금속이 삽입된 환자는 반드시 "메탈 부위만" T2 AX를 추가하고, 필립스는 O-MAR 2개, 지멘스는 SEMAC SAG + STIR SEMAC SAG를 적용합니다.',
+        '[전문서적 팁 — MRI in Practice / MRIQuestions] 금속 주변 자화율 인공물(Susceptibility Artifact)을 줄이는 4대 원칙: ① GRE 대신 TSE/FSE 사용 ② Receiver Bandwidth(rBW) 대폭 증가 ③ Slice Thickness 얇게 ④ 지방억제는 CHESS(SPAIR) 대신 STIR 사용 + VAT(View Angle Tilting)/SEMAC·O-MAR(MAVRIC) 적용!'
       ],
       pacsRule: [
-        '기본 시퀀스 + eTHRIVE 3D 재구성 전송 (PS Non-CE 처방 시 T2 Dixon Ax, T1 Ax 포함)'
+        '[Whole Spine 전송] Composing Scout → C-T-L T2 DIXON SAG Composing 4개(Opp/In/Fat/Water) → 부위별 T1/T2 AX → (CE 시 W만 전송)',
+        '[Metal 환자 전송] O-MAR / SEMAC SAG·STIR 영상 및 Metal 부위 추가 T2 AX 함께 Verify'
       ],
       updates2026: [
-        '🚨 [PS 성형외과 Neck Non-CE] PS에서 내는 처방 NECK NON-CE 검사 시 Neck 쪽만 T2 AX(T2 Dixon으로 검사), T1 AX를 추가로 검사해주세요!'
+        '🚨 [Metal 부위 추가 지침] Spine(C/T/L) 검사 시 Metal 고정술 부위만 T2 AX 추가 검사 필수! (필립스 O-MAR / 지멘스 SEMAC 프로토콜 저장 완료)'
       ],
-      notes: 'Mass 위주 검사, CE는 Hand Inject & eTHRIVE 3D, PS 처방 시 T2 Dixon Ax/T1 Ax 추가'
+      references: [
+        {
+          title: 'Metal Artifact Reduction in Spine MRI: VAT, SEMAC, and O-MAR Clinical Optimization',
+          journal: 'MRIQuestions / RadioGraphics · PubMed 임상 가이드',
+          summary: '척추 금속 나사(Pedicle screw) 주변 신호 소실과 기하학적 왜곡을 High Bandwidth, STIR, VAT, SEMAC/O-MAR로 최소화하는 물리 원리 및 임상 세팅',
+          url: 'https://mriquestions.com/metal-artifact-reduction.html'
+        }
+      ],
+      notes: '전척추 C-T-L Composing(수동 Normalize), 필립스 PB volume·O-MAR, 지멘스 Overlap≥60·SEMAC'
     },
     {
       id: 'spine-dti',
-      name: 'MRI (DTI) - SPINE (경추 확산텐서 · C1~C7 확장)',
+      name: 'MRI (DTI) - SPINE (경추 확산텐서 · C1~C7 & MT)',
       tag: '특수·최신개정',
       time: '15~20 Min',
       coilPosition: 'Head/Neck + Spine Coil · 경추 움직임·삼킴 최소화 안내',
       contrastInfo: 'Non-CE (확산텐서 · MT 비조영 특수 검사)',
       sequences: [
         'AAH SCOUT (BRAIN 처럼)',
+        'SAG = BRAIN 같이 (SPACE SAG)',
         'DTI AX: C1 BODY ~ C7 BODY 전체 포함 (2026.12 Slice 개수 증가 반영 — 하위 프로토콜 따라가기)',
-        'SAG = BRAIN 같이 (brain ep2d → full cover)',
+        'brain ep2d → full cover',
         'with MT / without MT (Magnetization Transfer)'
       ],
       easyGuide: [
@@ -532,7 +589,41 @@ export const initialProtocolsDB = {
       updates2026: [
         '🆕 [2026.12.04 개정 — 채수인] C-Spine DTI AX 영상 Slice 개수를 증가시켰습니다. 반드시 C1~C7까지 모두 포함해서 검사해주세요!'
       ],
-      notes: '2026.12 개정 C1~C7 전체 포함, Scout / Space SAG / with MT / without MT 전송'
+      references: [
+        {
+          title: 'Diffusion Tensor Imaging (DTI) and Magnetization Transfer (MT) in Cervical Spondylotic Myelopathy',
+          journal: 'AJNR / Spine · PubMed 임상 문헌',
+          summary: '경추척수증에서 일반 T2 고신호 발현 이전 단계의 축삭 손상(FA)과 탈수초(MTR)를 조기 검출하는 척수 DTI·MT 기법',
+          url: 'https://pubmed.ncbi.nlm.nih.gov/?term=cervical+spondylotic+myelopathy+DTI+magnetization+transfer'
+        }
+      ],
+      notes: '2026.12 개정 C1~C7 전체 포함, AAH Scout / Space SAG / with MT / without MT 전송'
+    },
+    {
+      id: 'neck-ce-ps',
+      name: 'Neck + CE & 성형외과(PS) Neck Non-CE 프로토콜',
+      tag: '경부·과별지침',
+      time: '20 Min',
+      coilPosition: 'Head/Neck Coil · 허리 위 Head First Supine (허리 아래 Feet First)',
+      contrastInfo: 'Gado Hand Inject → eTHRIVE 3D 재구성 필수',
+      sequences: [
+        '[Neck + CE] MASS 위주로 검사 (소견, 전영상 반드시 참고)',
+        'T2 DIXON AX / T1 AX / COR',
+        'CE는 eTHRIVE만 해주고 3D 재구성 필수 생성 (조영제는 HAND INJECT)',
+        '[PS(성형외과) 처방 NECK NON-CE] Neck 쪽만 T2 DIXON AX + T1 AX 추가 검사!'
+      ],
+      easyGuide: [
+        'Mass 의심 시 적용하며, CE는 손 주사기(Hand inject)로 주입 후 eTHRIVE만 촬영하여 3D 재구성을 필수 생성한다.',
+        '환자 체위 안내 대원칙: 허리 위 검사 → Head First / 허리 아래 검사 → Feet First.',
+        '[전문서적 팁] 경부(Neck)는 공기-조직 경계(기도/부비동)로 인해 자장 불균일(B0 inhomogeneity)이 심하므로, 지방억제는 일반 Fat-Sat보다 Dixon 기법이 훨씬 균일한 영상을 제공합니다.'
+      ],
+      pacsRule: [
+        '기본 시퀀스 + eTHRIVE 3D 재구성 전송 (PS Non-CE 처방 시 T2 Dixon Ax, T1 Ax 포함)'
+      ],
+      updates2026: [
+        '🚨 [PS 성형외과 Neck Non-CE] PS에서 내는 처방 NECK NON-CE 검사 시 Neck 쪽만 T2 AX(T2 Dixon으로 검사), T1 AX를 추가로 검사해주세요!'
+      ],
+      notes: 'Mass 위주 검사, CE는 Hand Inject & eTHRIVE 3D, PS 처방 시 T2 Dixon Ax/T1 Ax 추가'
     }
   ],
 
@@ -545,7 +636,7 @@ export const initialProtocolsDB = {
       name: '심장 MRI (Cardiac) 표준 프로토콜 및 상세 파라미터 표',
       tag: '심장·파라미터표',
       time: '45~50 Min',
-      coilPosition: 'Body 18 Coil (DefineSAX 시 Body Coil 꺼짐 확인) · ECG 전극 부탁 · 키/몸무게 필수 입력',
+      coilPosition: 'Body 18 Coil (DefineSAX 시 Body Coil 꺼짐 확인) · ECG 전극 부착 · 키/몸무게 필수 입력',
       contrastInfo: 'Gado15 권장 (주입속도 3 mL/sec) · 조영 후 15분 대기 TI-Scout',
       sequences: [
         'localizer (table line 맞춰주기) → localizer@isocenter (physio → captured cycle 클릭)',
@@ -556,15 +647,16 @@ export const initialProtocolsDB = {
         'DynamicRest (FOV 250, Thick 8, Gap 200%, Slice 3 — 테스트 스캔 후 아티팩트 확인, 조영제 설명 후 스타트)',
         'CINE_4ch (조영제 주입 직후 검사!) / CINE_2ch / 3ch / CINE_SAX',
         'TI-Scout 15M (조영 후 15분 대기 필수! physio → captured cycle / not set 클릭)',
-        'DE_4ch ( 기본 TI, 3장 고정) → DE_2ch (기존 TI+20, 3장 고정) → DE_SAX (기존 TI+40, 12장)',
+        'DE_4ch (기본 TI, 3장 고정) → DE_2ch (기존 TI+20, 3장 고정) → DE_SAX (기존 TI+40, 12장)',
         'T1Map_post (FOV 300, Thick 6, Gap 200%, Slice 3 — T1Map_pre 센터 추종)'
       ],
       easyGuide: [
-        '1. 키, 몸무게 정확히 입력 필수: 결과 리포트에 직접 영향을 미치므로 반드시 정확한 수치 기입!',
+        '1. 키, 몸무게 정확히 입력 필수: BSA(체표면적) 및 심실 용적 리포트에 직접 영향을 미치므로 반드시 정확한 수치 기입!',
         '2. 조영제: gado15 권장, 주입속도 3 mL/sec 설정',
         '3. SAR Limit 관리: FA(Flip Angle) 변경 시 10 내외일 때만 변경하며, 20~30 변경 시 대조도가 변하므로 RF mode로 변경 필요',
         '4. 체격 큰 환자: FOV 280까지 유연하게 확대, 아티팩트 방지를 위해 Oversampling 70% 적극 활용 (Body Coil 꺼짐 필수 확인)',
-        '5. DE(지연조영) Slice 고정: DE_4ch 및 DE_2ch는 Slice를 3장으로 고정하며 임의로 늘리지 않도록 주의!'
+        '5. DE(지연조영) Slice 고정: DE_4ch 및 DE_2ch는 Slice를 3장으로 고정하며 임의로 늘리지 않도록 주의! (시간 경과에 따른 조영제 Wash-out 보정을 위해 TI +20 / +40 증가)',
+        '6. [전문서적 팁 — SCMR / MRIQuestions] 3.0T bSSFP(TrueFISP/CINE)에서는 자장 불균일로 검은 띠(Dark Banding Artifact)가 생기기 쉬우므로, 국소 Shim과 `trufi delta freq`(주파수 오프셋) 조정으로 심근 밖으로 밴드를 밀어냅니다.'
       ],
       pacsRule: [
         'DE_4ch 등 지연조영 시 MAG + PSIR 모두 전송, 전 시리즈 PACS 전송'
@@ -588,6 +680,14 @@ export const initialProtocolsDB = {
         { seq: 'DE_SAX', fov: '250', thick: '6', gap: '67%', slices: '12', note: '기존 TI값 + 40 적용. concatenations 확인' },
         { seq: 'T1Map_post', fov: '300', thick: '6', gap: '200%', slices: '3', note: 'T1Map_pre 센터 추종' }
       ],
+      references: [
+        {
+          title: 'SCMR Standardized Cardiovascular Magnetic Resonance (CMR) Protocols (2020 Update)',
+          journal: 'Kramer CM et al. · Journal of Cardiovascular Magnetic Resonance · PMID: 32089132',
+          summary: '국제심장MRI학회(SCMR) 표준 CINE, T1/T2 Mapping, TI-Scout 및 지연조영증강(LGE/PSIR) 촬영 지침',
+          url: 'https://pubmed.ncbi.nlm.nih.gov/32089132/'
+        }
+      ],
       updates2026: [],
       notes: '키/몸무게 필수 입력, gado15(3ml/s), 15분 대기 후 TI-Scout, DE TI값(+20/+40) 규칙'
     },
@@ -599,7 +699,7 @@ export const initialProtocolsDB = {
       coilPosition: '검사 전 흉부 X-ray (PA + Lateral) 필수 확인 · MR Conditional (1.5T/3.0T) 검증',
       contrastInfo: '심장내과 MRI Mode 전환·복귀 협진 · Normal Mode (SAR ≤ 2.0 W/kg · B1+rms 제한)',
       sequences: [
-        '① 흉부 X-ray (PA + Lateral) 확인: Generator(본체) 유무, Lead(전극선) 개수(1~3개), Tip 위치(RA/RV), 단절/방치된 전극선(Abandoned lead) 여부 점검',
+        '① 흉부 X-ray (PA + Lateral) 확인: Generator(본체) 유무, Lead(전극선) 개수(0~3개), Tip 위치(RA/RV/CS), 단절/유기된 전극선(Abandoned lead) 여부 점검',
         '② 삽입 기기 4종 정확 감별: 일반형 Dual Chamber / 무전극선 Micra / 이중방 무전극선 Abbott AVEIR DR / 심장 기록계(ILR)',
         '③ MR Conditional 조건 검증: 제조사·모델별 허용 자장(1.5T 전용 vs 3.0T 허용), 삽입 후 6주 경과(전극선 안정화) 여부 확인',
         '④ 심장내과 MRI Mode 전환: 검사 직전 MRI Safe Mode(DOO/VOO/OVO) 변경 → 검사 중 ECG·SpO2 실시간 모니터링 → 종료 즉시 원래 모드 복귀',
@@ -621,9 +721,10 @@ export const initialProtocolsDB = {
       ],
       refImage: './refs/cied_4types_diagram.svg',
       refImages: [
-        { src: './refs/cied_4types_diagram.svg', caption: '심장 삽입기기 4종(Dual Chamber·Micra·AVEIR DR·ILR) X-ray 위치 감별 도해' },
-        { src: './refs/ilr_vs_micra_xray.jpg', caption: '실제 흉부 X-ray 비교: ILR(흉벽 피하) vs Micra(우심실 내부)' },
-        { src: './refs/ilr_xray_features.jpg', caption: '심장 기록계(ILR: Reveal LINQ · XT · SJM Confirm) X-ray 특징' }
+        { src: './refs/cied_4types_diagram.svg', caption: '① 심장 삽입기기 4종(Dual Chamber·Micra·AVEIR DR·ILR) X-ray 위치 감별 도해' },
+        { src: './refs/cied_pa_lat_checklist.svg', caption: '② PA vs Lateral 전극선·피하(ILR) 감별 원리 & MRI 전 X-ray 5대 체크리스트' },
+        { src: './refs/ilr_vs_micra_xray.jpg', caption: '③ 실제 흉부 X-ray 비교: ILR(흉벽 피하) vs Micra(우심실 내부)' },
+        { src: './refs/ilr_xray_features.jpg', caption: '④ 심장 기록계(ILR: Reveal LINQ · XT · SJM Confirm) X-ray 특징' }
       ],
       references: [
         {
@@ -650,7 +751,7 @@ export const initialProtocolsDB = {
           ['MRI 검사 전 핵심', 'PA+Lat 단절선 확인 · MRI Mode · 6주 경과', '1.5T/3.0T MR Conditional · MRI Mode 전환', '제조사 조건 확인 · 두 캡슐 모두 MRI Mode', '전극선 없어 안전(MR Conditional) · 사전 데이터 백업 권장']
         ]
       },
-      notes: 'Dual Chamber / Micra / AVEIR DR / ILR X-ray 감별 및 MRI 전 5대 안전 체크포인트'
+      notes: 'Dual Chamber / Micra / AVEIR DR / ILR 4종 감별 도해 + PA/Lateral 체크리스트'
     },
     {
       id: 'breast-mri',
@@ -733,13 +834,22 @@ export const initialProtocolsDB = {
         '   T1 VIBE FS AX 20 Min Delay / T1 VIBE FS COR 20 Min Delay'
       ],
       easyGuide: [
-        '조영제: Primovist + Saline, 주입속도 1 mL/sec (손 내리고 검사)',
+        '조영제: Primovist + Saline, 주입속도 1 mL/sec (손 내리고 검사 — Primovist는 2mL/s로 빨리 넣으면 Transient Severe Motion(TSM) 호흡곤란이 생길 수 있어 1mL/s 권장!)',
         'Q-DIXON은 간 S6 레벨 정도에 촬영하며, HISTO는 무조건 Axial 영상이 나와야 함',
-        '10분 지연과 20분 지연 영상 사이에 T2 FAST BLADE FS AX(Liver Dome 포함), DWI, AX_TSE FS를 찍는다.'
+        '10분 지연과 20분 지연 영상 사이에 T2 FAST BLADE FS AX(Liver Dome 포함), DWI, AX_TSE FS를 찍는다.',
+        '[전문서적 팁 — LI-RADS / MRIQuestions] Primovist(Gd-EOB-DTPA)는 20분 지연 간담도기(HBP)에서 정상 간세포로 흡수되어 간실질은 밝아지고 간세포암(HCC)·전이암은 검게(Hypointense) 대조되어 미세 병변 검출률이 극대화됩니다.'
       ],
       pacsRule: [
         '[LIVER PACS 전송] Scout → T2 COR → T2 AX → T1 VIBE...bh → T1 q-DIXON FF → T1 VIBE PRE → T1 AX ARTERY REG → T1 AX ARTERY SUB → T1 AX Venous → T1 COR 50S → T1 3M delay → T1 5M delay → T2 FAST BLADE FS AX → T2 long TE BH → T1 AX 20M delay → T1 COR 20M delay → DWI b50, 400, 800 + ADC → REPORT(HISTO, Q-DIXON)',
         '🚨 [외부 서버 필수] Liver 검사 영상은 ISP, TeraRecon으로 전체 꼭 넘겨주세요!!'
+      ],
+      references: [
+        {
+          title: 'ACR LI-RADS v2018 Technical Recommendations for Gadoxetate (Primovist) Liver MRI',
+          journal: 'Chernyak V et al. · Radiology (2018) · PMID: 30251931',
+          summary: 'Primovist 1 mL/sec 저속 주입을 통한 동맥기 호흡 인공물(TSM) 최소화 및 20분 지연 간담도기(HBP) 표준 프로토콜',
+          url: 'https://pubmed.ncbi.nlm.nih.gov/30251931/'
+        }
       ],
       updates2026: [
         '🚨 [이기현 선생님 공지] *Liver 검사 영상 ISP, TeraRecon으로 전체 꼭 넘겨주세요!! (테라 추가 완료)'
@@ -909,10 +1019,19 @@ export const initialProtocolsDB = {
       easyGuide: [
         'SAR 경고창 뜨면: Flip Angle 클릭하여 조절',
         'Center 따라가기: T2 Axial, Diffusion, ENHANCE는 모두 Center 따라가기 적용!',
-        'Diffusion FOV 조정: Diffusion은 FOV가 좁아 Position을 P(앞), L(뒤)로 조정하고, Reference line은 1번만 허용(Axial 중심선 정확히 맞추기)'
+        'Diffusion FOV 조정: Diffusion은 FOV가 좁아 Position을 P(앞), L(뒤)로 조정하고, Reference line은 1번만 허용(Axial 중심선 정확히 맞추기)',
+        '[전문서적 팁 — PI-RADS v2.1] 전립선 mpMRI에서 T2 Axial, DWI(고 b-value ≥ 1400 권장/ADC), DCE의 Slice 위치와 각도를 완전히 동일(Center 추종)하게 맞춰야 말초대(PZ)·이행대(TZ) 병변의 정확한 비교 판독이 가능합니다.'
       ],
       pacsRule: [
         '[Prostate PACS 전송] Scout → T2 SAG → T2 COR → T2 AX → T1 AX → T1 AX UP → Diffusion (b0, b50, b400, b800) → T1 3D VIBE DIXON AX → T1 AX CE'
+      ],
+      references: [
+        {
+          title: 'PI-RADS v2.1: Updated Technical Standards for Multiparametric Prostate MRI',
+          journal: 'Turkbey B et al. · European Urology (2019) · PMID: 30898406',
+          summary: '전립선 다중매개변수 MRI(T2W · DWI/ADC · DCE)의 동일 절편 정렬, 공간 해상도 및 조영 시간 해상도 국제 표준',
+          url: 'https://pubmed.ncbi.nlm.nih.gov/30898406/'
+        }
       ],
       updates2026: [],
       notes: 'Diffusion/Enhance Center 추종, Reference line 1번만 허용, Pre scan 14초(2/12 전) 주입'
@@ -935,10 +1054,19 @@ export const initialProtocolsDB = {
       easyGuide: [
         '조영제: Gadolinium 15 mL, 주입속도 2 mL/sec (Auto injector)',
         '장비별 조영제 주입 시작 타이밍: Skyra는 [3/45], Achieva는 [5/45]에 조영제 주입!',
-        'DCE 범위 조정: Dynamic 시퀀스이므로 시간 보고 THICKNESS(두께)만 늘려야 한다.'
+        'DCE 범위 조정: Dynamic 시퀀스이므로 시간 보고 THICKNESS(두께)만 늘려야 한다.',
+        '[전문서적 팁 — ESUR Rectal Guideline] 직장암 병기 결정(T-staging 및 CRM 평가)의 핵심은 종양 장축에 정확히 수직인 High-Resolution Oblique Axial T2(≤3mm, Fat-Sat 없음)입니다.'
       ],
       pacsRule: [
         '[Rectal PACS 전송] Scout → T2 SAG → T2 COR → T2 AX → T2 AX HR → T2 FLAIR FS AX → APC → T1 VIBE FS PRE-W → DCE → T1 VIBE FS POST-W → DWI (b0, b100, b800)'
+      ],
+      references: [
+        {
+          title: 'ESGAR/ESUR Consensus Guidelines on MRI for Clinical Management of Rectal Cancer',
+          journal: 'Beets-Tan RGH et al. · European Radiology (2018) · PMID: 28455538',
+          summary: '직장암 종양 수직 고해상도 Oblique T2 촬영, 직장간막근막(MRF/CRM) 침범 평가 및 항암방사선치료 후 DWI 판독 지침',
+          url: 'https://pubmed.ncbi.nlm.nih.gov/28455538/'
+        }
       ],
       updates2026: [],
       notes: 'Gado 15mL(2mL/s), 주입 타이밍(Skyra 3/45, Achieva 5/45), DCE는 두께로만 조정'
@@ -1038,7 +1166,8 @@ export const initialProtocolsDB = {
         '★ 환자 손바닥 자세: 반드시 손바닥이 위로 향한 상태(외회전)에서 검사해야 Tendon이 펴져서 제대로 평가 가능! (손바닥이 아래로 향하면 꺾여서 나옴)',
         '호흡 유도: 복식 호흡 유도, 크게 쉬지 않게 안내',
         'Plane & Coverage: Coronal은 AC joint 포함, Axial은 전체 Scapula 포함. OBL Coronal은 극상근 line 따라 세팅하되 Sagittal 이미지에서도 Angle을 맞춰야 함(고성혜 교수님 요청). Sag는 자동 90도 세팅하되 근육 포함.',
-        'PACS 표기 팁: Sagittal에서 F3 누르면 → Lt로 바뀜 / Rt Sagittal에서 Sagittal Flip horizontal 아이콘을 이용하여 LA로 바꿔준다.'
+        'PACS 표기 팁: Sagittal에서 F3 누르면 → Lt로 바뀜 / Rt Sagittal에서 Sagittal Flip horizontal 아이콘을 이용하여 LA로 바꿔준다.',
+        '[전문서적 팁 — MRI in Practice] 극상근건(Supraspinatus tendon)이 주자장(B0)과 약 55° 각도를 이루면 짧은 TE(PD/T1)에서 인대 파열처럼 밝게 보이는 Magic Angle Artifact가 발생할 수 있으므로, 반드시 외회전(손바닥 위) 자세와 긴 TE(T2 FS) 비교로 감별합니다.'
       ],
       pacsRule: [
         '🚨 [스캔 및 PACS 순서 변경] 이제부터 Shoulder 검사는 [AX 다음에 SAG을 검사하고 COR 검사]하는 순서로 하며, PACS 순서도 동일하게 맞춥니다!',
@@ -1070,7 +1199,8 @@ export const initialProtocolsDB = {
       easyGuide: [
         '해부학 커버리지: 비골두(Fibular head)와 내·외측 측부인대가 절대 안 잘리게 PLAN!',
         'COR PLAN: 삼각형으로 보이는 반월판연골(Meniscus)에 평행되게 맞추고 내외측 측부인대도 잘 보이게 설정',
-        'Contrast(CE) 처방 시: 조영제 Dotarem 사용, AX CE / COR CE / SAG CE 모두 시행'
+        'Contrast(CE) 처방 시: 조영제 Dotarem 사용, AX CE / COR CE / SAG CE 모두 시행',
+        '[전문서적 팁 — ESSR Knee Guideline] 슬관절을 약 10~15° 가볍게 외회전하고 ACL 주행에 맞춰 Oblique Sagittal을 설정하면 전방십자인대(ACL)의 대퇴골 부착부부터 경골 부착부까지 한 단면에 선명하게 묘출됩니다.'
       ],
       pacsRule: [
         'Survey, 3D PD FS VISTA (원본 + COR/AX/OBL 재구성), SAG/AX/OBL/COR 전송 (Mass 시 DWI + GRE 포함)'
