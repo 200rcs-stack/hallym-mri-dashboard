@@ -2120,58 +2120,56 @@ function App() {
                     ))}
                   </div>
 
-                  {viewingProtocol.refImage && (
-                    <div style={{ marginTop: '0.85rem' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.45rem' }}>
-                        <span style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--text-dark)' }}>
-                          📷 콘솔 · X-ray 참고 사진 (클릭 시 확대)
-                        </span>
-                        <button
-                          type="button"
-                          className="view-step-btn"
-                          onClick={() => setPreviewImageModal({ title: viewingProtocol.name, src: viewingProtocol.refImage })}
-                        >
-                          🔍 크게 보기
-                        </button>
-                      </div>
-                      <div
-                        style={{
-                          display: 'grid',
-                          gridTemplateColumns: viewingProtocol.refImage2 ? 'repeat(2, minmax(0, 1fr))' : '1fr',
-                          gap: '0.6rem'
-                        }}
-                      >
-                        <img
-                          src={viewingProtocol.refImage}
-                          alt={viewingProtocol.name}
+                  {(viewingProtocol.refImages?.length > 0 || viewingProtocol.refImage) && (() => {
+                    const gallery = viewingProtocol.refImages?.length > 0
+                      ? viewingProtocol.refImages
+                      : [{ src: viewingProtocol.refImage, caption: `${viewingProtocol.name} 콘솔 참고 사진` }];
+                    return (
+                      <div style={{ marginTop: '0.9rem' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+                          <span style={{ fontSize: '0.84rem', fontWeight: 800, color: 'var(--text-dark)' }}>
+                            📷 영상 · X-ray · 콘솔 도해 ({gallery.length}장 · 클릭 시 확대)
+                          </span>
+                        </div>
+                        <div
                           style={{
-                            width: '100%',
-                            maxHeight: '220px',
-                            objectFit: 'contain',
-                            borderRadius: '8px',
-                            background: '#0f172a',
-                            cursor: 'pointer'
+                            display: 'grid',
+                            gridTemplateColumns: gallery.length > 1 ? 'repeat(auto-fit, minmax(180px, 1fr))' : '1fr',
+                            gap: '0.65rem'
                           }}
-                          onClick={() => setPreviewImageModal({ title: viewingProtocol.name, src: viewingProtocol.refImage })}
-                        />
-                        {viewingProtocol.refImage2 && (
-                          <img
-                            src={viewingProtocol.refImage2}
-                            alt={`${viewingProtocol.name} 참고 2`}
-                            style={{
-                              width: '100%',
-                              maxHeight: '220px',
-                              objectFit: 'contain',
-                              borderRadius: '8px',
-                              background: '#0f172a',
-                              cursor: 'pointer'
-                            }}
-                            onClick={() => setPreviewImageModal({ title: `${viewingProtocol.name} (참고 2)`, src: viewingProtocol.refImage2 })}
-                          />
-                        )}
+                        >
+                          {gallery.map((item, idx) => (
+                            <div
+                              key={idx}
+                              onClick={() => setPreviewImageModal({ title: item.caption || viewingProtocol.name, src: item.src })}
+                              style={{
+                                background: '#ffffff',
+                                border: '1px solid var(--border-color)',
+                                borderRadius: '10px',
+                                overflow: 'hidden',
+                                cursor: 'pointer'
+                              }}
+                            >
+                              <img
+                                src={item.src}
+                                alt={item.caption || viewingProtocol.name}
+                                style={{
+                                  width: '100%',
+                                  height: gallery.length > 1 ? '160px' : '220px',
+                                  objectFit: 'contain',
+                                  background: '#0f172a',
+                                  display: 'block'
+                                }}
+                              />
+                              <div style={{ padding: '0.45rem 0.6rem', fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-body)', lineHeight: 1.35 }}>
+                                🔍 {item.caption}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    );
+                  })()}
                 </div>
 
                 <div className="detail-sheet-box">
@@ -2246,6 +2244,53 @@ function App() {
                     </tbody>
                   </table>
                 )}
+              </div>
+            )}
+
+            {/* 관련 국제 가이드라인 · 전문 논문 (PubMed 원문) */}
+            {viewingProtocol.references?.length > 0 && (
+              <div
+                style={{
+                  marginTop: '1.25rem',
+                  background: '#f8fafc',
+                  border: '1px solid var(--border-color)',
+                  borderLeft: '4px solid var(--hallym-brand-navy)',
+                  borderRadius: '12px',
+                  padding: '1rem 1.2rem'
+                }}
+              >
+                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--hallym-brand-navy)', marginBottom: '0.65rem' }}>
+                  📚 관련 국제 가이드라인 · 전문 논문 (클릭 시 PubMed 원문)
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+                  {viewingProtocol.references.map((ref, idx) => (
+                    <a
+                      key={idx}
+                      href={ref.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: 'block',
+                        textDecoration: 'none',
+                        background: '#ffffff',
+                        border: '1px solid var(--border-color)',
+                        borderRadius: '9px',
+                        padding: '0.7rem 0.9rem',
+                        transition: 'border-color 0.2s'
+                      }}
+                    >
+                      <div style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--text-dark)', lineHeight: 1.35 }}>
+                        🔗 {ref.title}
+                      </div>
+                      <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--hallym-teal-dark)', margin: '0.2rem 0' }}>
+                        {ref.journal}
+                      </div>
+                      <div style={{ fontSize: '0.82rem', color: 'var(--text-body)', lineHeight: 1.45 }}>
+                        {ref.summary}
+                      </div>
+                    </a>
+                  ))}
+                </div>
               </div>
             )}
 

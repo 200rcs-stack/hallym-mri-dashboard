@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290">
+  <rect width="760" height="290" rx="16" fill="#0f172a"/>
+  <text x="380" y="34" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="17" font-weight="800">신경외과(NS) Brain Perfusion: 비조영 ASL (Arterial Spin Labeling) 원리 &amp; 활용</text>
+
+  <!-- Step 1: Labeling -->
+  <g transform="translate(24, 58)">
+    <rect width="215" height="205" rx="12" fill="#172033" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="108" y="28" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="13" font-weight="800">① 동맥혈 자기 표지 (Label)</text>
+    <circle cx="108" cy="95" r="38" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="108" y1="158" x2="108" y2="115" stroke="#f43f5e" stroke-width="5" stroke-linecap="round"/>
+    <rect x="65" y="136" width="86" height="14" rx="4" fill="#f43f5e" opacity="0.85"/>
+    <text x="108" y="147" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="9.5" font-weight="800">RF Labeling Plane</text>
+    <text x="108" y="178" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="11">경동맥 유입 동맥혈 물 분자를</text>
+    <text x="108" y="194" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="11">조영제 없이 RF 펄스로 반전 표지</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <text x="255" y="160" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="22" font-weight="800">→</text>
+
+  <!-- Step 2: PLD & Subtraction -->
+  <g transform="translate(272, 58)">
+    <rect width="215" height="205" rx="12" fill="#172033" stroke="#2dd4bf" stroke-width="1.5"/>
+    <text x="108" y="28" text-anchor="middle" fill="#5eead4" font-family="sans-serif" font-size="13" font-weight="800">② PLD 대기 후 감산 (CBF)</text>
+    <rect x="28" y="54" width="68" height="58" rx="8" fill="#1e293b" stroke="#64748b"/>
+    <text x="62" y="87" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="11" font-weight="700">Control</text>
+    <text x="108" y="88" text-anchor="middle" fill="#f43f5e" font-family="sans-serif" font-size="18" font-weight="900">−</text>
+    <rect x="119" y="54" width="68" height="58" rx="8" fill="#1e293b" stroke="#f43f5e"/>
+    <text x="153" y="87" text-anchor="middle" fill="#fda4af" font-family="sans-serif" font-size="11" font-weight="700">Label</text>
+    <text x="108" y="142" text-anchor="middle" fill="#fde047" font-family="sans-serif" font-size="12.5" font-weight="800">= 정량 뇌혈류량 (CBF Map)</text>
+    <text x="108" y="174" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="11">ISMRM 표준 PCASL 기법 적용</text>
+    <text x="108" y="192" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="11">(성인 PLD 1.8~2.0s 권장)</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <text x="503" y="160" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="22" font-weight="800">→</text>
+
+  <!-- Step 3: Clinical Value -->
+  <g transform="translate(520, 58)">
+    <rect width="216" height="205" rx="12" fill="#172033" stroke="#f04468" stroke-width="1.5"/>
+    <text x="108" y="28" text-anchor="middle" fill="#fda4af" font-family="sans-serif" font-size="13" font-weight="800">③ 한림 NS 임상 필수 활용</text>
+    <text x="16" y="62" fill="#e2e8f0" font-family="sans-serif" font-size="11.5" font-weight="700">• 모야모야·뇌혈관 협착 평가</text>
+    <text x="24" y="80" fill="#94a3b8" font-family="sans-serif" font-size="10.5">수술 전후 관류 변화 반복 추적</text>
+    <text x="16" y="108" fill="#e2e8f0" font-family="sans-serif" font-size="11.5" font-weight="700">• 뇌종양 등급·재발 감별</text>
+    <text x="24" y="126" fill="#94a3b8" font-family="sans-serif" font-size="10.5">방사선 괴사 vs 종양 재발 구분</text>
+    <text x="16" y="154" fill="#5eead4" font-family="sans-serif" font-size="11.5" font-weight="700">• 한림 NS Perfusion 필수 규칙</text>
+    <text x="24" y="172" fill="#ffd6e0" font-family="sans-serif" font-size="10.5" font-weight="700">무조건 ASL 추가 + 전체 ISP 전송!</text>
+  </g>
+</svg>

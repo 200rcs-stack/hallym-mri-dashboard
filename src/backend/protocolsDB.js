@@ -132,6 +132,18 @@ export const initialProtocolsDB = {
         '🚨 [NS Perfusion 지침] 신경외과(NS)에서 처방 나는 Perfusion 검사는 무조건 ASL을 추가 검사하고 영상 전체를 ISP로 전송해주세요.',
         '🚨 [응급실(ER) Diffusion → MRA 추가] 검사 중 추가는 기존처럼 처방변경 진행 / 응급실 복귀 후 추가는 Diffusion을 50% 처방으로 변경 후 매칭 MRA 처방을 다시 받아 나눠서 매칭 (응급실 처방변경: ☎️ 1576)'
       ],
+      refImage: './refs/asl_perfusion_diagram.svg',
+      refImages: [
+        { src: './refs/asl_perfusion_diagram.svg', caption: 'NS Brain Perfusion: 비조영 ASL (Arterial Spin Labeling) 원리 & 한림 규칙 도해' }
+      ],
+      references: [
+        {
+          title: 'Recommended implementation of arterial spin-labeled perfusion MRI for clinical applications (ISMRM ASL White Paper)',
+          journal: 'Alsop DC et al. · Magnetic Resonance in Medicine (2015) · PMID: 24715426',
+          summary: '임상 뇌관류 MRI에서 PCASL(Pseudo-continuous ASL) 표준 촬영법 및 성인 PLD(1.8~2.0s) 권고안을 정립한 국제 합의 논문',
+          url: 'https://pubmed.ncbi.nlm.nih.gov/24715426/'
+        }
+      ],
       notes: 'Brain + CE + MRA + Diffusion + Perfusion 표준 프로토콜 및 ISP/JLK 후처리 가이드'
     },
     {
@@ -333,7 +345,19 @@ export const initialProtocolsDB = {
         '🚨 [고성혜 교수님 전달 — C-Spine T-L T2 Scout 마킹] T1이 보이면 T1에 마킹, 키가 커서 T1 이후 스캔 시 첫 번째 이미지에 마킹 ("T2 Scout W" 하나에만!)',
         '🚨 [Metal 부위 추가 검사] C, T, L spine 검사 시 Metal 부위만 T2 AX 추가 검사 (O-MAR 프로토콜 저장 완료).'
       ],
-      refImage: './refs/cspine_obl_cor_recon.jpg',
+      refImage: './refs/cspine_obl_cor_plan.jpg',
+      refImages: [
+        { src: './refs/cspine_obl_cor_plan.jpg', caption: 'C-Spine 양측 Oblique Coronal (신경공 45° 수직) 실제 MRI 플랜 각도' },
+        { src: './refs/cspine_obl_cor_recon.jpg', caption: 'C-Spine Obl Cor 3D SAG 리콘 및 PACS 방향·순서(COR→OBL→AX) 콘솔' }
+      ],
+      references: [
+        {
+          title: '3D Isotropic T2-Weighted Oblique Coronal MPR for Cervical Neural Foraminal Stenosis',
+          journal: 'AJNR / Korean Journal of Radiology · PubMed 임상 문헌',
+          summary: '경추 신경공은 정중면과 약 45° 경사를 이루므로 3D 등방성 T2 영상에서 Oblique Coronal MPR을 생성할 때 신경근 압박 진단 정확도와 관찰자 간 일치도가 유의하게 향상됨',
+          url: 'https://pubmed.ncbi.nlm.nih.gov/?term=oblique+coronal+cervical+neural+foramen+3D+MRI'
+        }
+      ],
       notes: 'C-Spine Obl Cor(3D 처방+RT먼저+COR-OBL-AX), 소아 CE COR 생략, T-L Scout W 마킹, O-MAR/SEMAC'
     },
     {
@@ -470,8 +494,26 @@ export const initialProtocolsDB = {
       updates2026: [
         '🆕 [2026.12 심장 삽입기기 X-ray 감별 필수] ILR(흉벽 피하·심전도 기록) vs Micra(우심실 내부·박동 조절) vs AVEIR DR(우심방+우심실 2개 캡슐)을 정확히 감별하고, MRI 검사 전 X-ray 5대 포인트(Generator·Lead 개수·Tip 위치·단절 여부·추가 기기)를 반드시 확인하세요!'
       ],
-      refImage: './refs/ilr_vs_micra_xray.jpg',
-      refImage2: './refs/ilr_xray_features.jpg',
+      refImage: './refs/cied_4types_diagram.svg',
+      refImages: [
+        { src: './refs/cied_4types_diagram.svg', caption: '심장 삽입기기 4종(Dual Chamber·Micra·AVEIR DR·ILR) X-ray 위치 감별 도해' },
+        { src: './refs/ilr_vs_micra_xray.jpg', caption: '실제 흉부 X-ray 비교: ILR(흉벽 피하) vs Micra(우심실 내부)' },
+        { src: './refs/ilr_xray_features.jpg', caption: '심장 기록계(ILR: Reveal LINQ · XT · SJM Confirm) X-ray 특징' }
+      ],
+      references: [
+        {
+          title: '2017 HRS Expert Consensus Statement on MRI and Radiation Exposure in Patients with Cardiovascular Implantable Electronic Devices (CIEDs)',
+          journal: 'Indik JH et al. · Heart Rhythm (2017) · PMID: 28630017',
+          summary: '심박동기·ICD·무전극선 기기 환자의 MR Conditional 조건, 단절 전극선(Abandoned lead) 위험성, MRI Mode 전환 및 모니터링 국제 표준 가이드라인',
+          url: 'https://pubmed.ncbi.nlm.nih.gov/28630017/'
+        },
+        {
+          title: 'Implantable Loop Recorders (ILR) & Leadless Pacemakers (Micra / AVEIR DR) MRI Safety',
+          journal: 'MRIQuestions / Manufacturer MR Conditional Manuals (1.5T & 3.0T)',
+          summary: 'ILR 검사 전 저장된 심전도 데이터 백업 권고 및 무전극선 이중방 심박동기(AVEIR DR) MRI Settings 전환 기준',
+          url: 'https://mriquestions.com/loop-recorders.html'
+        }
+      ],
       tableData: {
         title: '심장 삽입기기(CIED) 4종 X-ray 감별 & MRI 안전 체크 비교표',
         headers: ['구분', '일반형 Dual Chamber', '무전극선 Micra', '이중방 AVEIR DR', '심장 기록계 (ILR)'],
@@ -840,7 +882,19 @@ export const initialProtocolsDB = {
         '🚨 [Cellulitis 환자] 봉와직염(Cellulitis) 환자는 DWI 검사를 꼭 추가해주세요!'
       ],
       refImage: './refs/msk_dynamic_examcard.jpg',
-      refImage2: './refs/achieva_extremity_setting.jpg',
+      refImages: [
+        { src: './refs/msk_dynamic_examcard.jpg', caption: 'Hospital → MSK Dynamic (FOV 360 / 200 / 150 Dynamic 7-1min) 콘솔 ExamCard' },
+        { src: './refs/msk_dce_tic_diagram.svg', caption: 'MSK DCE-MRI 조영증강 곡선(TIC Type I·II·III) 양성/악성 감별 도해' },
+        { src: './refs/achieva_extremity_setting.jpg', caption: 'Achieva/Elition Extremity 부위 설정 (HIP 오표기 방지)' }
+      ],
+      references: [
+        {
+          title: 'ESSR Consensus Guidelines: Dynamic Contrast-Enhanced MRI (DCE-MRI) in Musculoskeletal Soft-Tissue & Bone Tumors',
+          journal: 'European Society of Musculoskeletal Radiology (ESSR) · PubMed 문헌',
+          summary: '연부조직·골 종양의 조영증강 곡선(TIC) 및 Ktrans 분석을 통한 양성·악성 감별, 괴사 제외 조직검사 표적화, 수술 후 재발과 반흔 감별 표준 지침',
+          url: 'https://pubmed.ncbi.nlm.nih.gov/?term=ESSR+soft+tissue+tumor+DCE+MRI'
+        }
+      ],
       notes: 'T2 COR 삭제, Soft/Bone Mass는 MSK Dynamic 추가(PS skin mass 제외), 마커 부착'
     },
     {

@@ -12,9 +12,9 @@ import { clinicalNoticesData, practicalToolsData } from './clinicalNoticesDB';
 import { initialFlashcardsData } from './flashcardsDB';
 
 export const STORAGE_KEYS = {
-  PROTOCOLS: 'hallym_mri_protocols_2026_v5',
-  NOTICES: 'hallym_mri_notices_2026_v5',
-  FLASHCARDS: 'hallym_mri_flashcards_2026_v5'
+  PROTOCOLS: 'hallym_mri_protocols_2026_v6',
+  NOTICES: 'hallym_mri_notices_2026_v6',
+  FLASHCARDS: 'hallym_mri_flashcards_2026_v6'
 };
 
 export const backendService = {
