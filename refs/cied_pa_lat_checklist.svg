@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="heart2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="920" height="420" rx="16" fill="url(#bg2)"/>
+  <text x="460" y="34" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="18" font-weight="800">심장 삽입기기(CIED · ILR) PA vs Lateral 위치 감별 &amp; MRI 전 X-ray 5대 체크포인트</text>
+
+  <!-- Left Panel: PA vs Lateral View -->
+  <g transform="translate(24, 54)">
+    <rect width="424" height="342" rx="12" fill="#172033" stroke="#334155" stroke-width="1.5"/>
+    <text x="212" y="28" text-anchor="middle" fill="#5eead4" font-family="sans-serif" font-size="14" font-weight="800">PA vs Lateral 전극선 · 피하(ILR) 감별 원리</text>
+
+    <!-- PA Box -->
+    <g transform="translate(18, 46)">
+      <rect width="186" height="200" rx="10" fill="#0b1220" stroke="#475569" stroke-width="1.2"/>
+      <text x="93" y="20" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="12" font-weight="800">Chest PA (정면)</text>
+      <path d="M88,52 C70,52 62,74 66,102 C70,130 98,154 126,150 C142,146 146,118 136,92 C128,68 108,52 88,52 Z" fill="url(#heart2)" stroke="#64748b" stroke-width="1.5"/>
+      <!-- Generator -->
+      <rect x="128" y="36" width="24" height="20" rx="5" fill="#cbd5e1" stroke="#fff" stroke-width="1.2"/>
+      <!-- RA Lead -->
+      <path d="M132,46 C110,50 86,58 84,82 C83,93 93,93 96,84" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- RV Lead -->
+      <path d="M132,50 C106,58 90,88 98,116 C104,132 118,136 128,134" fill="none" stroke="#f43f5e" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- ILR overlapping heart shadow -->
+      <rect x="124" y="88" width="8" height="28" rx="3" transform="rotate(10 128 102)" fill="#facc15" stroke="#fff" stroke-width="1.2"/>
+      <text x="93" y="176" text-anchor="middle" fill="#fde047" font-family="sans-serif" font-size="10.5" font-weight="700">PA에서는 ILR(노랑)이</text>
+      <text x="93" y="191" text-anchor="middle" fill="#fde047" font-family="sans-serif" font-size="10.5" font-weight="700">심장 내부처럼 겹쳐 보임!</text>
+    </g>
+
+    <!-- Lateral Box -->
+    <g transform="translate(220, 46)">
+      <rect width="186" height="200" rx="10" fill="#0b1220" stroke="#0d9488" stroke-width="1.5"/>
+      <text x="93" y="20" text-anchor="middle" fill="#5eead4" font-family="sans-serif" font-size="12" font-weight="800">Chest Lateral (측면 감별)</text>
+      <!-- Sternum anterior wall -->
+      <line x1="42" y1="36" x2="42" y2="162" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6,3"/>
+      <text x="34" y="96" text-anchor="end" fill="#94a3b8" font-family="sans-serif" font-size="9.5">전흉벽</text>
+      <!-- Heart shadow in lateral -->
+      <path d="M58,76 C50,96 54,132 76,146 C102,158 134,144 138,114 C142,88 122,68 96,68 C78,68 64,68 58,76 Z" fill="url(#heart2)" stroke="#64748b" stroke-width="1.5"/>
+      <!-- ILR clearly subcutaneous anterior to sternum/chest wall -->
+      <rect x="26" y="102" width="7" height="28" rx="3" fill="#facc15" stroke="#fff" stroke-width="1.3"/>
+      <!-- RV Lead going anteriorly -->
+      <path d="M98,42 C96,76 86,118 68,132" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- LV/CS Lead going posteriorly -->
+      <path d="M98,42 C104,76 118,108 130,118" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="4,2" stroke-linecap="round"/>
+      <text x="93" y="176" text-anchor="middle" fill="#5eead4" font-family="sans-serif" font-size="10.5" font-weight="700">• ILR: 흉벽 앞쪽 피하 확인</text>
+      <text x="93" y="191" text-anchor="middle" fill="#fda4af" font-family="sans-serif" font-size="10.5" font-weight="700">• RV(전방) vs CS/LV(후방)</text>
+    </g>
+
+    <!-- Bottom clinical tip -->
+    <rect x="18" y="258" width="388" height="68" rx="9" fill="#0f172a" stroke="#f04468" stroke-width="1.2"/>
+    <text x="32" y="279" fill="#fda4af" font-family="sans-serif" font-size="11.5" font-weight="800">⚠️ 판독 · 촬영 전 필수 감별 포인트</text>
+    <text x="32" y="298" fill="#e2e8f0" font-family="sans-serif" font-size="11">1) PA 1장만으로 ILR과 무전극선 Micra를 혼동하지 말고 반드시 Lateral 확인</text>
+    <text x="32" y="315" fill="#e2e8f0" font-family="sans-serif" font-size="11">2) 일반 심박동기/ICD에서 절단·유기된 전극선(Abandoned Lead) 유무 필수 확인</text>
+  </g>
+
+  <!-- Right Panel: 5-Point Pre-MRI X-ray Checklist -->
+  <g transform="translate(468, 54)">
+    <rect width="428" height="342" rx="12" fill="#172033" stroke="#334155" stroke-width="1.5"/>
+    <text x="214" y="28" text-anchor="middle" fill="#fda4af" font-family="sans-serif" font-size="14" font-weight="800">MRI 검사 전 X-ray 5대 필수 확인 체크리스트</text>
+
+    <!-- Row 1 -->
+    <g transform="translate(16, 46)">
+      <rect width="396" height="50" rx="8" fill="#0f172a" stroke="#334155"/>
+      <rect x="0" y="0" width="6" height="50" rx="3" fill="#f04468"/>
+      <text x="18" y="21" fill="#fda4af" font-family="sans-serif" font-size="12" font-weight="800">1. Generator (본체) 위치 및 모델명 확인</text>
+      <text x="18" y="39" fill="#cbd5e1" font-family="sans-serif" font-size="11">좌/우 쇄골 하부 본체 유무 · 제조사 X-ray 식별코드로 MR Conditional 대조</text>
+    </g>
+
+    <!-- Row 2 -->
+    <g transform="translate(16, 104)">
+      <rect width="396" height="50" rx="8" fill="#0f172a" stroke="#334155"/>
+      <rect x="0" y="0" width="6" height="50" rx="3" fill="#38bdf8"/>
+      <text x="18" y="21" fill="#7dd3fc" font-family="sans-serif" font-size="12" font-weight="800">2. Lead (전극선) 개수 확인 (0 · 1 · 2 · 3개)</text>
+      <text x="18" y="39" fill="#cbd5e1" font-family="sans-serif" font-size="11">0개(Micra/AVEIR/ILR) · 1개(Single) · 2개(Dual) · 3개(CRT-P / CRT-D)</text>
+    </g>
+
+    <!-- Row 3 -->
+    <g transform="translate(16, 162)">
+      <rect width="396" height="50" rx="8" fill="#0f172a" stroke="#334155"/>
+      <rect x="0" y="0" width="6" height="50" rx="3" fill="#2dd4bf"/>
+      <text x="18" y="21" fill="#5eead4" font-family="sans-serif" font-size="12" font-weight="800">3. Lead Tip 위치 (RA · RV · CS/LV)</text>
+      <text x="18" y="39" fill="#cbd5e1" font-family="sans-serif" font-size="11">RA(우심방 J자) · RV(우심실 심첨부/중격) · CS(관상정맥동 후방)</text>
+    </g>
+
+    <!-- Row 4 -->
+    <g transform="translate(16, 220)">
+      <rect width="396" height="50" rx="8" fill="#0f172a" stroke="#334155"/>
+      <rect x="0" y="0" width="6" height="50" rx="3" fill="#facc15"/>
+      <text x="18" y="21" fill="#fde047" font-family="sans-serif" font-size="12" font-weight="800">4. Lead Integrity (단선 · 파손 · 유기 전극선)</text>
+      <text x="18" y="39" fill="#cbd5e1" font-family="sans-serif" font-size="11">절단/유기된 전극선(Abandoned Lead) 발견 시 RF 발열 고위험 → 즉시 확인!</text>
+    </g>
+
+    <!-- Row 5 -->
+    <g transform="translate(16, 278)">
+      <rect width="396" height="50" rx="8" fill="#0f172a" stroke="#334155"/>
+      <rect x="0" y="0" width="6" height="50" rx="3" fill="#a78bfa"/>
+      <text x="18" y="21" fill="#c4b5fd" font-family="sans-serif" font-size="12" font-weight="800">5. 추가 기기 &amp; MRI Safe Mode 전환 여부</text>
+      <text x="18" y="39" fill="#cbd5e1" font-family="sans-serif" font-size="11">ICD 충격 코일(두꺼운 음영) · 심장내과 MRI Mode 전환 · ILR 사전 데이터 백업</text>
+    </g>
+  </g>
+</svg>
