@@ -224,47 +224,93 @@ export const initialProtocolsDB = {
       notes: 'AC-PC 라인 정렬, 센터 Sella, Dynamic은 무조건 두께(Thickness)로 조정'
     },
     {
-      id: 'orbit-temporal-pns-tmj',
-      name: 'Orbit / Temporal (IAC) / PNS / TM Joint (측두하악관절)',
-      tag: '신규처방·두경부',
-      time: '15~25 Min',
+      id: 'temporal-iac-protocol',
+      name: 'Temporal / IAC MRI (+ CE · 신규 3D T1 AX 처방)',
+      tag: '신규처방·내이도',
+      time: '20~25 Min',
+      coilPosition: 'Head Coil (Brain Plane과 동일) · 청력저하/어지럼증 환자',
+      contrastInfo: 'Non-CE (HI501A8R) 또는 + CE (HI501A9R) · 3D T1 AX 필수 추가',
       sequences: [
-        '[ORBIT + CE] COR: 양쪽 Orbit 여유롭게 포함 ~ Sella까지',
-        '[TEMPORAL (+ CE)] Full은 Brain plane과 동일. Mass/Lesion 있으면 Diffusion 추가, Vista view 소견 시 3D T2 Vista(Skyra: T2 SPC 3D Ax) 추가',
-        '[Temporal 신규처방 HI501A8R / HI501A9R] 기존 Temporal + 3D T1 AX 필수 추가 스캔!',
-        '[PNS + CE] Scout → T2 COR → T1 COR → T2 DIXON AX → T1 AX → DWI → T1 SPIR COR/AX/SAG CE',
-        '[TM Joint] 센터 인중 → Closed mouth(Sag+Cor 모두) → Open mouth(마지막에 Sag만 촬영)'
+        'Full Brain Plane과 동일하게 진행 (Survey → T2 / FLAIR 등 기본)',
+        'IAC High-Resolution 3D T2 (Vista view 소견 시: 필립스 3D T2 Vista / 지멘스 Skyra T2 SPC 3D Ax)',
+        '[Mass / Lesion 의심 시] Diffusion(DWI) 추가',
+        '[신규 처방 HI501A8R / HI501A9R] 기존 Temporal + "3D T1 AX" 필수 추가 스캔!'
       ],
       easyGuide: [
-        'Orbit 안내: "눈알 움직이지 말고, 눈 감고 깜박이지 마세요" 안내 필수! (NU에서 Orbit 추가 처방 시: Achieva는 T1 FS Ax CE / Skyra는 HEAD NEW에 T1 TSE AX DFS GD 추가. EYE 처방 시 기존 COR 지우고 head(head new X)→orbit→T2 DFS로 대체)',
-        'TM Joint 안내: 센터는 인중, 검사 중 "침 삼키지 마세요" 안내 필수! Sagittal은 오른쪽부터 시작하며 라인 번호를 잘 봐야 함.'
+        'HI501A8R = MRI(IAC segment) + 3D T1(Axial) / HI501A9R = MRI(Temporal/IAC + CE) + 3D T1(Axial) — 신규 코드 2종 모두 3D T1 AX 누락 주의!',
+        'Vista View 소견 시 필립스 장비는 3D T2 Vista, Skyra 장비는 T2 SPC 3D AX를 추가합니다.'
       ],
       pacsRule: [
-        '각 부위별 표준 시퀀스 전송 (신규 코드 HI501A8R / HI501A9R 처방 시 3D T1 AX 포함 필수)'
+        '표준 Temporal/IAC 시퀀스 + 신규 처방(HI501A8R / HI501A9R) 시 3D T1 AX 포함 전송'
       ],
       updates2026: [
-        '🆕 [2026.10 Temporal 신규 처방 2종] HI501A8R (MRI IAC segment + 3D T1 Ax) / HI501A9R (MRI Temporal/IAC + CE + 3D T1 Ax) 처방 시 꼭 3D T1 AX를 추가 검사해주세요!'
+        '🆕 [2026.10 Temporal 신규 처방 2종] HI501A8R / HI501A9R 처방 시 반드시 "3D T1 AX"를 추가 검사해주세요!'
       ],
       refImage: './refs/temporal_new_orders.jpg',
-      notes: '안와, 내이도(신규 3D T1 코드), 부비동, 턱관절 통합 프로토콜'
+      notes: '내이도(IAC) 전용 · 신규 3D T1 AX 처방 코드(HI501A8R/9R) 및 Vista View'
+    },
+    {
+      id: 'orbit-pns-protocol',
+      name: 'Orbit (안와) & PNS (부비동) MRI (+ CE)',
+      tag: '두경부·안와/부비동',
+      time: '20~25 Min',
+      coilPosition: 'Head Coil · Orbit 검사 시 눈 감고 안구 움직임 금지 안내 필수',
+      contrastInfo: 'CE 처방 시 T1 FS (SPIR/DFS) COR · AX · SAG 조영 스캔',
+      sequences: [
+        '[ORBIT + CE] COR: 양쪽 Orbit 여유롭게 포함 ~ Sella까지',
+        '[NU에서 Orbit 추가 처방 시] Achieva: T1 FS Ax CE / Skyra: HEAD NEW → T1 TSE AX DFS GD 추가',
+        '[EYE 처방 시] 기존 COR 지우고 head(head new X) → orbit → T2 DFS로 대체',
+        '[PNS + CE] Scout → T2 COR → T1 COR → T2 DIXON AX → T1 AX → DWI → T1 SPIR COR/AX/SAG CE'
+      ],
+      easyGuide: [
+        'Orbit 환자 안내: "눈알 움직이지 말고, 눈 감고 깜박이지 마세요" 사전 안내 필수! (안구 움직임은 Motion Artifact의 주원인)',
+        'COR 커버리지: 양측 안구(Orbit)를 여유롭게 포함하여 뒤쪽 Sella(안장)까지 충분히 커버합니다.'
+      ],
+      pacsRule: [
+        'Orbit / PNS 부위별 표준 Non-CE + CE(FS/SPIR) 3-Plane 전송'
+      ],
+      updates2026: [],
+      notes: 'Orbit(눈 고정 안내·Sella까지 포함) & PNS(부비동 DWI+SPIR CE)'
+    },
+    {
+      id: 'tmj-protocol',
+      name: 'TM Joint MRI (측두하악관절 · Open / Closed Mouth)',
+      tag: '턱관절·동적검사',
+      time: '15~20 Min',
+      coilPosition: 'Head/TMJ Coil · 센터는 인중(Philtrum) · 침 삼키지 마세요 안내',
+      contrastInfo: '기본 Non-CE (폐구 Sag+Cor → 개구 Sag만 촬영)',
+      sequences: [
+        'Scout (센터: 인중)',
+        'Closed Mouth (입 다물고): Sagittal (RT → LT) + Coronal 모두 촬영',
+        'Open Mouth (입 벌리고, 바이트블록 고정): 마지막에 Sagittal만 촬영'
+      ],
+      easyGuide: [
+        '환자 안내: 검사 중 "침 삼키지 마세요" 안내 필수! (침 삼킴 시 하악과두 움직임 발생)',
+        '스캔 순서 주의: Sagittal은 반드시 오른쪽(RT)부터 시작하며, 좌우 라인 번호를 꼼꼼히 확인합니다.'
+      ],
+      pacsRule: [
+        'Closed Mouth (Sag RT/LT + Cor) → Open Mouth (Sag RT/LT) 순서로 Verify'
+      ],
+      updates2026: [],
+      notes: '센터 인중, Closed(Sag+Cor) 후 Open(Sag만), 오른쪽부터 시작'
     },
     {
       id: 'brain-dti-fmri',
       name: 'Brain DTI (확산텐서) & Brain Functional (fMRI)',
       tag: '기능·외장하드',
       time: '20~25 Min',
+      coilPosition: '64 Channel Head Coil · AC-PC Line 정렬',
+      contrastInfo: 'Non-CE 특수 기능 영상 (ISP · 외장하드 · Brain ex 전송)',
       sequences: [
         '① Scout (64 channel head coil)',
         '② 3D T1 Ax (AC-PC line 기준 정렬)',
         '③ 32 DIR b-1000',
-        '↳ ④ 32 b-0',
-        '↳ ⑤ 32 b-1000',
-        '↳ ⑥ ADC',
+        '↳ ④ 32 b-0 / ⑤ 32 b-1000 / ⑥ ADC',
         '[RM DTI 소견 시] T2 AX 추가 스캔',
         '[Brain Functional (fMRI)] ep2d_로 시작하는 영상 총 4개 + 3D 영상'
       ],
       easyGuide: [
-        '외장하드 DICOM 내보내기(Export) 방법: 윈도우 버튼 → This PC → 외장하드 DTI 폴더 → 새로만들기(이름/아이디) → 1) 3D 폴더 2) DTI 폴더 생성',
+        '외장하드 DICOM 내보내기(Export): 윈도우 버튼 → This PC → 외장하드 DTI 폴더 → 새로만들기(이름/아이디) → 1) 3D 폴더 2) DTI 폴더 생성',
         '3D 영상 내보내기: [F4] → 3D T1 AX → 디스크파일 → 브라우저 → Desktop → 외장하드 → 3D 폴더',
         'DTI 영상 내보내기: [F4] → 2Reg_32 DTI_b-1000 → 디스크파일 → 브라우저 → Desktop → 외장하드 → DTI 폴더'
       ],
@@ -280,29 +326,52 @@ export const initialProtocolsDB = {
       notes: '64채널 코일 사용, PACS 1~6번 전송 및 ISP/외장하드/Brain ex 전송 규칙'
     },
     {
-      id: 'brain-special-tle-parkinson-vessel',
-      name: '특수 뇌 (Seizure/TLE · Nigrosome · HFS · Vessel Wall)',
+      id: 'brain-vessel-wall',
+      name: 'Brain Vessel Wall MRI (뇌혈관벽 고해상도 · KES)',
+      tag: '혈관벽·최신처방',
+      time: '25~30 Min',
+      coilPosition: 'Head Coil · 고해상도 혈관벽(Black-Blood) 평가',
+      contrastInfo: '조영 전/후 3D Black-Blood 비교 (동맥경화반·혈관염·박리 감별)',
+      sequences: [
+        '콘솔 폴더: [Brain Tumor Research (KES)] 하위 프로토콜 선택',
+        'Brain 기본 + 3D TOF MRA (협착/병변 위치 확인)',
+        '고해상도 3D T1 Black-Blood Pre & Post-CE (혈관벽 조영증강 평가)'
+      ],
+      easyGuide: [
+        'Vessel Wall 처방이 나오면 콘솔에서 반드시 "Brain Tumor Research (KES)" 프로토콜로 진입해 검사합니다.',
+        '[전문지식 — Vessel Wall MRI] 일반 MRA가 혈관 내강(Lumen)만 보는 반면, 고해상도 3D Black-Blood 기법은 혈류 신호를 억제해 혈관벽 자체의 비후·조영증강을 직접 시각화하여 동맥경화, 혈관염, 혈관박리를 정밀 감별합니다.'
+      ],
+      pacsRule: [
+        '3D TOF MRA + Vessel Wall Pre/Post-CE 고해상도 원본 및 MPR 전송'
+      ],
+      updates2026: [
+        '🆕 [2026.10 Vessel Wall 처방] Vessel wall 처방이 나면 콘솔의 "Brain Tumor Research (KES)" 프로토콜로 검사해주세요.'
+      ],
+      refImage: './refs/vessel_wall_protocol.jpg',
+      notes: 'Vessel Wall 처방 → Brain Tumor Research (KES) 프로토콜 사용'
+    },
+    {
+      id: 'brain-tle-parkinson-hfs',
+      name: '특수 뇌 (뇌전증 TLE · 파킨슨 Nigrosome · 안면경련 HFS)',
       tag: '질환별 특화',
       time: '20~30 Min',
+      coilPosition: 'Head Coil · 질환별 해부학적 정밀 각도(해마 수직 · Pons 라인)',
+      contrastInfo: '질환별 전용 비조영/선택적 조영 (Angio 처방 구분 주의)',
       sequences: [
         '[Seizure / Epilepsy / TLE] T2 TSE Coronal 지우고 → T2 OBL Coronal + FLAIR OBL Coronal 추가',
         '[Nigrosome View (파킨슨병)] Sag, Cor 먼저 스캔 후 PC ~ Pons 끝 라인 기준 Oblique Coronal Sagittal 플랜',
-        '[HFS (편측안면신경)] HFS 전용 프로토콜 사용 (+ 소견 나면 NS TOF Vertex 추가)',
-        '[Vessel Wall 처방] Brain Tumor Research (KES) 폴더 하위 프로토콜로 검사'
+        '[HFS (편측안면신경)] HFS 전용 프로토콜 사용 (+ 소견 나면 NS TOF Vertex 추가)'
       ],
       easyGuide: [
         'TLE (뇌전증): Slice plane을 Hippocampus(해마)의 long axis에 수직이 되게 세팅! Voxel에서 Cor에서 Sag로 바뀌지 않게 주의.',
-        'Nigrosome View: 정상은 Swallow-tail(제비꼬리) 모양 관찰 가능 (파킨슨병 초기 진단).',
+        'Nigrosome View: 정상은 Swallow-tail(제비꼬리) 모양 관찰 가능 (파킨슨병 초기 진단 핵심 표지자).',
         'Angio 처방 구분: (Brain 3D Angio)=MRA만 / (Brain + 3D Angio)=BRAIN+MRA / (Brain MRA + NECK MRA)=TOF만(3D X)'
       ],
       pacsRule: [
-        '각 질환별 특화 시퀀스 전송'
+        '질환별 특화 Oblique / Nigrosome / HFS 시퀀스 전송'
       ],
-      updates2026: [
-        '🆕 [2026.10 Vessel Wall 처방] Vessel wall 처방이 나면 콘솔의 Brain Tumor Research (KES) 프로토콜로 검사해주세요.'
-      ],
-      refImage: './refs/vessel_wall_protocol.jpg',
-      notes: '뇌전증(해마 수직), 파킨슨(Swallow-tail), 안면경련, 혈관벽 MRI'
+      updates2026: [],
+      notes: '뇌전증(해마 수직 Obl Cor), 파킨슨(Swallow-tail), 안면경련(HFS)'
     }
   ],
 
@@ -311,39 +380,35 @@ export const initialProtocolsDB = {
   // ==========================================================================
   'c-spine': [
     {
-      id: 'spine-ctl-3d-ce',
-      name: 'L-Spine & C-T-L Spine (+ 3D · Obl Cor · CE) & 금속(O-MAR / SEMAC)',
-      tag: '척추 표준·최신개정',
-      time: '25~35 Min',
-      coilPosition: 'Spine / Head-Neck Coil · 허리 위 Head First / 허리 아래 Feet First',
-      contrastInfo: 'HAND Inject 2~3분 후 스캔 (W만 전송) · 소아 Spine CE는 CE COR 생략',
+      id: 'c-spine-protocol',
+      name: 'C-Spine MRI (+ 3D · Oblique Coronal · CE)',
+      tag: '경추 전용·최신개정',
+      time: '20~25 Min',
+      coilPosition: 'Head/Neck + Spine Coil · Head First Supine · 삼킴 최소화 안내',
+      contrastInfo: 'CE 처방 시 HAND Inject 2~3분 후 스캔 (W만 전송 · 소아 CE COR 생략)',
       sequences: [
-        'Scout (C-T-L): ① C-T-L Scout ② C-T-L Scout ③ C-T-L Scout → MobiView',
-        'L-T2 SPACE COR (처방이 3D일 때만 검사 → Femur head 포함 필수 & SAG MPR 작업)',
-        '[C-Spine Obl Cor 소견 시] 꼭 3D 처방으로 변경 → 3D SAG 영상으로 양측 Oblique Coronal MPR 리콘',
-        'L-T2 DIXON SAG (부족하면 장수 늘려 T10 중간 ~ S1 포함되게)',
-        'L-T1 SAG / L-T2 AX / L-T1 AX (TR값 1000 안 넘기게! 줄이려면 Base resolution 다운)',
-        'C-T T2 DIXON SAG',
-        'CONTRAST (HAND inject 2~3분 후 스캔 — Contrast는 W만 넘긴다 / ※ 소아 Spine CE 시 CE COR 생략 가능)',
-        '[Metal 부위 추가] C, T, L Spine 검사 시 Metal 부위만 T2 AX 추가 검사 (O-MAR 프로토콜 저장됨)'
+        'T-L T2 Scout (레벨 확인용 — "T2 Scout W" 1장에만 T1 또는 첫 이미지 마킹!)',
+        'C-T2 DIXON SAG / C-T1 SAG',
+        'C-T2 AX / C-T2 mFFE AX (또는 T2* MERGE) / C-T1 AX',
+        '[C-Spine Obl Cor 소견 시] 꼭 3D 포함 처방으로 변경 → 3D SAG 영상으로 양측 Oblique Coronal MPR 리콘',
+        '[C0 포함 소견 시] AX 3개 복사(T2 mFFE AX, AX T2, AX T1) 후 C0·C-SPINE 지오네임 분리 표기',
+        '[CE 처방 시] Contrast (HAND Inject 2~3분 후 스캔 — W만 전송 / ※ 소아 Spine CE 시 CE COR 생략)',
+        '[Metal 부위] 경추 고정술(Metal) 부위만 T2 AX 추가 검사 (O-MAR 프로토콜 저장됨)'
       ],
       easyGuide: [
         'C-Spine Oblique Coronal (신경공 평가 전문팁): 경추 신경공(Neural Foramen)은 정중면에서 약 45° 앞바깥쪽을 향하므로, 3D SAG(VISTA/SPACE) 등방성 영상에서 양측 신경공 장축에 수직으로 사위 관상면(Obl Cor) MPR을 생성해야 신경근 압박을 정확히 평가할 수 있습니다.',
-        'T-SPINE 범위: C6 절반부터 ~ L1까지 포함 / C0 포함 소견 시: AX 3개 복사 후 C0·C-SPINE 지오네임 분리 표기',
-        '금속(Metal) 프로토콜: 필립스 O-MAR는 SAG T1 빼고 O-MAR 2개 추가 + AX 메탈 위주 / 지멘스 SEMAC은 SEMAC SAG, STIR SEMAC SAG 추가',
-        '필립스 신호 죽어서 나올 때: SHIM → PB volume으로 변경, TR 1000 안 넘기게 설정',
-        '지멘스 T2 SCOUT: Overlap 60 이상, 세츄레이션 밴드 2개 / 수동 Composing: Application → Patient → Save as all (매뉴얼 → Normalize)'
+        'C0 포함 소견 시: 필립스는 AX 3개 복사 후 C0 따로 C-SPINE 따로 지오네임 표기, 지멘스는 C-SPINE 프로토콜 안에 C1~C0 3개 추가.',
+        'T-L T2 Scout 마킹 규칙 (고성혜 교수님): T1이 보이면 T1에 마킹, 키가 커서 T1 이후 스캔 시 첫 번째 이미지에 마킹 ("T2 Scout W" 하나에만!).'
       ],
       pacsRule: [
-        '[C-Spine Oblique Coronal PACS 규칙 (2026.12)] PACS에서 방향을 맞추고 반드시 "오른쪽(RT)이 먼저" 나오도록 Verify! 전송 순서: [COR → OBL COR (RT 먼저) → AX]',
-        '[L-Spine PACS 전송] T2 SPACE COR(3D) + MPR SAG → T2 DIXON SAG 4개(Opp/In/Fat/Water) → T1 SAG → T2 AX → T1 AX → C-T T2 DIXON SAG Composing 4개 → (Diffusion 있으면 ADC, b0/500/800) ※ W, F 바뀌는지 항상 확인!',
-        '[C-T-L Contrast 전송] 조영(CONTRAST) 영상은 W(Water)만 넘긴다.'
+        '[C-Spine Obl Cor PACS 규칙 (2026.12)] PACS에서 방향을 맞추고 반드시 "오른쪽(RT)이 먼저" 나오도록 Verify! 전송 순서: [COR → OBL COR (RT 먼저) → AX]',
+        '[C-Spine Contrast] 조영(CONTRAST) 영상은 W(Water)만 전송 (소아 Spine CE 시 CE COR 생략 가능)'
       ],
       updates2026: [
         '🆕 [2026.12 C-Spine Obl Cor 통합 지침] 소견에 C-spine obl cor 요청 시 ① 꼭 3D 처방으로 변경 ② 3D SAG 영상으로 리콘 ③ PACS 방향 맞추고 오른쪽(RT)이 먼저 나오게 Verify ④ 순서: [COR → OBL COR → AX]',
         '🆕 [소아 Spine CE 지침 — 김도완] 소아 Spine CE 검사 시 "CE COR"은 생략해도 됩니다.',
-        '🚨 [고성혜 교수님 전달 — C-Spine T-L T2 Scout 마킹] T1이 보이면 T1에 마킹, 키가 커서 T1 이후 스캔 시 첫 번째 이미지에 마킹 ("T2 Scout W" 하나에만!)',
-        '🚨 [Metal 부위 추가 검사] C, T, L spine 검사 시 Metal 부위만 T2 AX 추가 검사 (O-MAR 프로토콜 저장 완료).'
+        '🚨 [고성혜 교수님 — C-Spine T-L T2 Scout 마킹] "T2 Scout W" 1장에만 T1(또는 첫 이미지) 마킹!',
+        '🚨 [Metal 부위 추가] 경추 Metal 부위만 T2 AX 추가 검사 (O-MAR 프로토콜 저장 완료).'
       ],
       refImage: './refs/cspine_obl_cor_plan.jpg',
       refImages: [
@@ -358,7 +423,67 @@ export const initialProtocolsDB = {
           url: 'https://pubmed.ncbi.nlm.nih.gov/?term=oblique+coronal+cervical+neural+foramen+3D+MRI'
         }
       ],
-      notes: 'C-Spine Obl Cor(3D 처방+RT먼저+COR-OBL-AX), 소아 CE COR 생략, T-L Scout W 마킹, O-MAR/SEMAC'
+      notes: '경추 전용 · Obl Cor(3D 처방+RT먼저+COR-OBL-AX), T-L Scout W 마킹, C0 분리, 소아 CE COR 생략'
+    },
+    {
+      id: 't-spine-protocol',
+      name: 'T-Spine MRI (+ CE · Metal O-MAR / SEMAC)',
+      tag: '흉추 전용',
+      time: '20~25 Min',
+      coilPosition: 'Spine Coil · 스캔 범위: C6 절반 ~ L1까지 반드시 포함',
+      contrastInfo: 'CE 처방 시 HAND Inject 2~3분 후 스캔 (W만 전송 · 소아 CE COR 생략)',
+      sequences: [
+        'Whole Spine Scout (C2부터 레벨 카운팅 가능하도록 확인)',
+        'T-T2 DIXON SAG (범위: C6 절반부터 ~ L1까지 포함)',
+        'T-T1 SAG',
+        'T-T2 AX / T-T1 AX (병변·압박 레벨 위주)',
+        '[CE 처방 시] Contrast (HAND Inject 2~3분 후 스캔 — W만 전송 / ※ 소아 Spine CE 시 CE COR 생략)',
+        '[Metal 부위] 흉추 금속 고정술 부위만 T2 AX 추가 검사 (필립스 O-MAR / 지멘스 SEMAC)'
+      ],
+      easyGuide: [
+        'T-Spine 필수 커버리지: 반드시 위쪽 C6 절반부터 아래쪽 L1까지 포함하여 흉추 전체(T1~T12) 레벨 카운팅 오류가 없도록 합니다.',
+        '금속(Metal) 프로토콜: 필립스 O-MAR는 SAG T1 빼고 O-MAR 2개 추가 + AX 메탈 위주 / 지멘스 SEMAC은 SEMAC SAG, STIR SEMAC SAG 추가.'
+      ],
+      pacsRule: [
+        'Scout(레벨 확인) → T2 DIXON SAG 4개(Opp/In/Fat/Water) → T1 SAG → T2 AX → T1 AX → (CE 시 W만 전송)'
+      ],
+      updates2026: [
+        '🆕 [소아 Spine CE 지침 — 김도완] 소아 Spine CE 검사 시 "CE COR"은 생략해도 됩니다.',
+        '🚨 [Metal 부위 추가] T-Spine 검사 시 Metal 부위만 T2 AX 추가 검사 (O-MAR 프로토콜 저장 완료).'
+      ],
+      notes: '흉추 전용 · 범위 C6 절반~L1 포함, 금속 O-MAR/SEMAC, 소아 CE COR 생략'
+    },
+    {
+      id: 'l-spine-protocol',
+      name: 'L-Spine & Whole C-T-L Spine (+ 3D · CE · Metal)',
+      tag: '요추·전척추 표준',
+      time: '25~35 Min',
+      coilPosition: 'Spine Coil · Feet First (허리 아래) · 범위 T10 중간 ~ S1 포함',
+      contrastInfo: 'HAND Inject 2~3분 후 스캔 (W만 전송 · 소아 CE COR 생략)',
+      sequences: [
+        'Scout (C-T-L): ① C-T-L Scout ② C-T-L Scout ③ C-T-L Scout → MobiView (Composing)',
+        'L-T2 SPACE COR (처방이 3D일 때만 검사 → Femur head 포함 필수 & SAG MPR 작업)',
+        'L-T2 DIXON SAG (부족하면 장수 늘려 T10 중간 ~ S1 포함되게)',
+        'L-T1 SAG / L-T2 AX / L-T1 AX (TR값 1000 안 넘기게! 줄이려면 Base resolution 다운)',
+        '[Whole Spine 시] C-T T2 DIXON SAG → Composing',
+        '[CE 처방 시] CONTRAST (HAND inject 2~3분 후 스캔 — W만 전송 / ※ 소아 Spine CE 시 CE COR 생략)',
+        '[Metal 부위] 요추 금속 고정술 부위만 T2 AX 추가 검사 (O-MAR / SEMAC)'
+      ],
+      easyGuide: [
+        'L-Spine 3D (T2 SPACE COR): 반드시 양측 Femur head(대퇴골두)가 포함되게 스캔하고 SAG MPR 작업을 함께 진행합니다.',
+        'L-T1 AX TR 제한: TR값이 1000을 넘기지 않도록 유지 (넘으면 Base resolution을 낮춰 조정).',
+        '필립스 신호 죽어서 나올 때: SHIM → PB volume으로 변경 / 지멘스 T2 SCOUT: Overlap 60 이상, 세츄레이션 밴드 2개.',
+        '수동 Composing 방법: Application → Patient → Save as all (매뉴얼 → Normalize).'
+      ],
+      pacsRule: [
+        '[L-Spine PACS 전송] T2 SPACE COR(3D) + MPR SAG → T2 DIXON SAG 4개(Opp/In/Fat/Water) → T1 SAG → T2 AX → T1 AX → C-T T2 DIXON SAG Composing 4개 → (Diffusion 있으면 ADC, b0/500/800) ※ W, F 바뀌는지 항상 확인!',
+        '[C-T-L Contrast 전송] 조영(CONTRAST) 영상은 W(Water)만 넘긴다.'
+      ],
+      updates2026: [
+        '🆕 [소아 Spine CE 지침 — 김도완] 소아 Spine CE 검사 시 "CE COR"은 생략해도 됩니다.',
+        '🚨 [Metal 부위 추가] L-Spine 검사 시 Metal 부위만 T2 AX 추가 검사 (O-MAR 프로토콜 저장 완료).'
+      ],
+      notes: '요추·전척추 전용 · 3D Femur head 포함, T10~S1 범위, TR≤1000, O-MAR/SEMAC, Composing'
     },
     {
       id: 'neck-ce-ps',
